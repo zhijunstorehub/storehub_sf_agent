@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_New_Lead_Source</name>
+        <label>Assign New Lead Source</label>
+        <locationX>176</locationX>
+        <locationY>276</locationY>
+        <assignmentItems>
+            <assignToReference>LeadSource</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Deal_Type__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Deal_Type_and_Lead_Source</targetReference>
+        </connector>
+    </assignments>
+    <environments>Default</environments>
+    <interviewLabel>MSM Update Deal Type &amp; Lead Source 1 Time {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>MSM Update Deal Type &amp; Lead Source 1 Time</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Deal_Type_and_Lead_Source</name>
+        <label>Update Deal Type and Lead Source</label>
+        <locationX>176</locationX>
+        <locationY>396</locationY>
+        <inputAssignments>
+            <field>Deal_Type__c</field>
+            <value>
+                <stringValue>QR Inbound</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead_Source__c</field>
+            <value>
+                <elementReference>LeadSource</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_New_Lead_Source</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Deal_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending to Onboard with Collaterals</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Deal_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending to Onboard without Collaterals</stringValue>
+            </value>
+        </filters>
+        <object>Merchant_Success__c</object>
+        <schedule>
+            <frequency>Once</frequency>
+            <startDate>2023-02-08</startDate>
+            <startTime>17:15:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>LeadSource</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

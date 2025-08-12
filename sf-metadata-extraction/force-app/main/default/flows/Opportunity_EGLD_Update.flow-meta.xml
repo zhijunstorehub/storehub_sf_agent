@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_if_opportunity_bought_Express_Onboarding</name>
+        <label>Check if opportunity bought Express Onboarding?</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>yes</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Express Onboarding</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Express Onboarding</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_EGLD</targetReference>
+            </connector>
+            <label>yes</label>
+        </rules>
+    </decisions>
+    <description>Change the decision to only update EGLD for whenever &quot;Express Onboarding&quot; picklist is added to the field, rather than always triggering when &quot;Express Onboarding&quot; was already a picklist.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Example Scenario:
+1. If the EGLD falls on Saturday (which means usually merchant purchasing Express Onboarding on Wednesday) then it will set the EGLD to next Monday = T + 4
+
+2. If the EGLD falls on Sunday (which means usually merchant purchasing Express Onboarding on Thursday) then it will set the EGLD to next Tuesday = T + 5</description>
+        <name>ExpressOnboardingEGLD</name>
+        <dataType>DateTime</dataType>
+        <expression>IF({!ExpressOnboardingEGLDWeekdayFormula}=6,now()+5,
+   IF({!ExpressOnboardingEGLDWeekdayFormula}=7,now()+4, now()+3
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>This formula automatically adds 3 days to current date and get the weekday in number form.
+Monday = 1
+Sunday = 7</description>
+        <name>ExpressOnboardingEGLDWeekdayFormula</name>
+        <dataType>Number</dataType>
+        <expression>MOD(DATETIMEVALUE(NOW() + 3) - DATETIMEVALUE(DATE(1900, 1, 1)), 7)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Opportunity - EGLD Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - EGLD Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_EGLD</name>
+        <label>Update EGLD</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Planned_Go_Live_Date__c</field>
+            <value>
+                <elementReference>ExpressOnboardingEGLD</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_opportunity_bought_Express_Onboarding</targetReference>
+        </connector>
+        <filterLogic>1 or 2</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012Q9000000PuQPIA0</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

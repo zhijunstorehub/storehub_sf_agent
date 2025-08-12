@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Create_Account_Activation_Ticket</name>
+        <label>Create Account Activation Ticket</label>
+        <locationX>385</locationX>
+        <locationY>708</locationY>
+        <actionName>CreateSuccessTicket.CreateTicket</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>Check_New_Subscription_Activation_Date</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>IntercomBody</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>CreateSuccessTicket.CreateTicket</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>Reopen_Conversation</name>
+        <label>Reopen Conversation</label>
+        <locationX>99</locationX>
+        <locationY>1224</locationY>
+        <actionName>ManageIntercomConversation.Reopen Conversation</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>Update_Intercom_Ticket_Information</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>id</name>
+            <value>
+                <elementReference>$Record.Account_Activation_Intercom_Ticket_ID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>ReopenConversationBody</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ManageIntercomConversation.Reopen Conversation</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>Reply_Account_Activation_Ticket</name>
+        <label>Reply Account Activation Ticket</label>
+        <locationX>649</locationX>
+        <locationY>600</locationY>
+        <actionName>ReplySuccessTicket.ReplySuccessTicket</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>Check_New_Subscription_Activation_Date</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>id</name>
+            <value>
+                <elementReference>SubscriptionActivationTicketId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>ReplySuccessTicketBody</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ReplySuccessTicket.ReplySuccessTicket</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>Snooze_Intercom_Conversation</name>
+        <label>Snooze Intercom Conversation</label>
+        <locationX>539</locationX>
+        <locationY>1116</locationY>
+        <actionName>SnoozeIntercomConversation.SnoozeIntercomConversation</actionName>
+        <actionType>externalService</actionType>
+        <connector>
+            <targetReference>Update_Intercom_Ticket_Information</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>id</name>
+            <value>
+                <elementReference>DynamicIntercomConversationID</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>SnoozeIntercomConversationBody</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SnoozeIntercomConversation.SnoozeIntercomConversation</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Account_Activation_Ticket_ID</name>
+        <label>Assign Account Activation Ticket ID</label>
+        <locationX>649</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>SubscriptionActivationTicketId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account_Activation_Intercom_Ticket_ID__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Reply_Ticket_Body</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Contact</name>
+        <label>Assign Contact</label>
+        <locationX>385</locationX>
+        <locationY>492</locationY>
+        <assignmentItems>
+            <assignToReference>ContactBody</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Contact</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Intercom_Body</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Contact_Body</name>
+        <label>Assign Contact Body</label>
+        <locationX>385</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>Contact.id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>62205af9a35baed556a372c6</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Contact</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Intercom_Body</name>
+        <label>Assign Intercom Body</label>
+        <locationX>385</locationX>
+        <locationY>600</locationY>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.ChargeBeex20Subscriptionx20URL</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>https://storehub-rm.chargebee.com/d/subscriptions/{!$Record.Account_Name__r.Subscription__r.Subscription_ID__c}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Contactx20Number</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Merchant_PIC_Contact_Number__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Country</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>🇲🇾 Malaysia</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Merchantx20Accountx20Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.BO_Account_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Merchantx20PICx20Contactx20Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Merchant_PIC_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Requestorx20Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>{!$Record.MSM_Name__r.FirstName} {!$Record.MSM_Name__r.LastName}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Requestx2fIssuex2finquiry</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>RequestText</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Ticketx20Supportx20Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>🔓New Merchant Account Activation</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Typex20ofx20Quotation</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>VIP Onboarding (Training, Product Setup, Installation)</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.Yourx20Department</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Sales - Merchant Success Team (MSM)</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.x5fdefaultx5fdescriptionx5f</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>This is a request for subscription activation from MSM. Please snooze until Activation Date if its further down the road.</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.x5fdefaultx5ftitlex5f</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Subscription Activation Request from MSM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5ftypex5fid</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>6.0</numberValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.contacts</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Contact</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>IntercomBody.ticketx5fattributes.x28MSMx20usex20onlyx21x29x20Reasonx20tox20amendx20Menux20inx20BO</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>N/A</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Account_Activation_Ticket</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Sample request:
+
+{
+  &quot;message_type&quot;: &quot;open&quot;,
+  &quot;admin_id&quot;: 5320906
+}</description>
+        <name>Assign_Reopen_Conversation_Body</name>
+        <label>Assign Reopen Conversation Body</label>
+        <locationX>99</locationX>
+        <locationY>1116</locationY>
+        <assignmentItems>
+            <assignToReference>ReopenConversationBody.messagex5ftype</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>open</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReopenConversationBody.adminx5fid</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>5320906.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Reopen_Conversation</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Sample body:
+
+{
+  &quot;message_type&quot;: &quot;note&quot;,
+  &quot;type&quot;: &quot;admin&quot;,
+  &quot;admin_id&quot;: 5320906,
+  &quot;body&quot;: &quot;&lt;html&gt; &lt;body&gt;  &lt;h2&gt;An Unordered HTML List&lt;/h2&gt;  &lt;ul&gt;   &lt;li&gt;Coffee&lt;/li&gt;   &lt;li&gt;Tea&lt;/li&gt;   &lt;li&gt;Milk&lt;/li&gt; &lt;/ul&gt;    &lt;h2&gt;An Ordered HTML List&lt;/h2&gt;  &lt;ol&gt;   &lt;li&gt;Coffee&lt;/li&gt;   &lt;li&gt;Tea&lt;/li&gt;   &lt;li&gt;Milk&lt;/li&gt; &lt;/ol&gt;   &lt;/body&gt; &lt;/html&gt;&quot;
+}</description>
+        <name>Assign_Reply_Ticket_Body</name>
+        <label>Assign Reply Ticket Body</label>
+        <locationX>649</locationX>
+        <locationY>492</locationY>
+        <assignmentItems>
+            <assignToReference>ReplySuccessTicketBody.messagex5ftype</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>note</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReplySuccessTicketBody.z0type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>admin</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReplySuccessTicketBody.adminx5fid</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>5320906</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReplySuccessTicketBody.body</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ReplyTicketBody</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Reply_Account_Activation_Ticket</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Sample request:
+
+{
+  &quot;message_type&quot;: &quot;snoozed&quot;,
+  &quot;admin_id&quot;: 5320906,
+  &quot;snoozed_until&quot;: 1700073498
+}</description>
+        <name>Assign_Snooze_Intercom_Conversation_Body</name>
+        <label>Assign Snooze Intercom Conversation Body</label>
+        <locationX>539</locationX>
+        <locationY>1008</locationY>
+        <assignmentItems>
+            <assignToReference>SnoozeIntercomConversationBody.messagex5ftype</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>snoozed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SnoozeIntercomConversationBody.adminx5fid</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>5320906.0</numberValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SnoozeIntercomConversationBody.snoozedx5funtil</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Account_Activation_UNIX_Timestamp</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Snooze_Intercom_Conversation</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Subscription_Activation_Date_Validation</name>
+        <label>Subscription Activation Date Validation</label>
+        <locationX>803</locationX>
+        <locationY>1008</locationY>
+        <connector>
+            <targetReference>Update_Intercom_Ticket_Information</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Please insert a valid date. Past dates are not allowed.</errorMessage>
+            <fieldSelection>Subscription_Activation_Date__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_New_Subscription_Activation_Date</name>
+        <label>Check New Subscription Activation Date</label>
+        <locationX>517</locationX>
+        <locationY>900</locationY>
+        <defaultConnector>
+            <targetReference>Subscription_Activation_Date_Validation</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Today</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subscription_Activation_Date__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Existing_or_New_Ticket</targetReference>
+            </connector>
+            <label>Today</label>
+        </rules>
+        <rules>
+            <name>Future</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subscription_Activation_Date__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Snooze_Intercom_Conversation_Body</targetReference>
+            </connector>
+            <label>Future</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Subscription_Activation_Ticket</name>
+        <label>Check Subscription Activation Ticket</label>
+        <locationX>517</locationX>
+        <locationY>276</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Account_Activation_Ticket_ID</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Exist</defaultConnectorLabel>
+        <rules>
+            <name>Does_Not_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account_Activation_Intercom_Ticket__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Contact_Body</targetReference>
+            </connector>
+            <label>Does Not Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Existing_or_New_Ticket</name>
+        <label>Existing or New Ticket</label>
+        <locationX>231</locationX>
+        <locationY>1008</locationY>
+        <defaultConnector>
+            <targetReference>Update_Intercom_Ticket_Information</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Existing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Reply_Account_Activation_Ticket</leftValueReference>
+                <operator>WasVisited</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Reopen_Conversation_Body</targetReference>
+            </connector>
+            <label>Existing</label>
+        </rules>
+    </decisions>
+    <description>1. Fixed the picklist mapping for {Type of Quotation} from &quot;Not Quotation Related - Others (MSM, Device Unlock, Churn)&quot; to &quot;VIP Onboarding (Training, Product Setup, Installation)&quot;
+
+Sep10th:
+Added new fields for Intercom APEX body</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Account_Activation_UNIX_Timestamp</name>
+        <dataType>Number</dataType>
+        <expression>UNIXTIMESTAMP({!$Record.Subscription_Activation_Date__c})</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>DynamicIntercomConversationID</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!$Record.Account_Activation_Intercom_Ticket_ID__c}, {!Create_Account_Activation_Ticket.2XX.id})</expression>
+    </formulas>
+    <interviewLabel>Onboarding - External Services {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Onboarding Trainer - Subscription Activation Ticket</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Intercom_Ticket_Information</name>
+        <label>Update Intercom Ticket Information</label>
+        <locationX>517</locationX>
+        <locationY>1500</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Account_Activation_Intercom_Ticket_ID__c</field>
+            <value>
+                <elementReference>Create_Account_Activation_Ticket.2XX.id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Account_Activation_Intercom_Ticket__c</field>
+            <value>
+                <stringValue>https://app.intercom.com/a/inbox/v2axofpf/inbox/shared/all/conversation/{!Create_Account_Activation_Ticket.2XX.id}?view=List</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Onboarding_Trainer__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <filterLogic>1 AND 2 AND 3 AND 4 AND 5</filterLogic>
+        <filters>
+            <field>Subscription_Activation_Date__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>BO_Account_Name__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Merchant_Country__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Philippines</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Merchant_Country__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Thailand</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Subscription_Activation_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Onboarding_Trainer__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Check_Subscription_Activation_Ticket</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>ReplyTicketBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>The Subscription Activation Date has been updated in Salesforce by {!$User.FirstName} {!$User.LastName}.
+
+BO Account Name : {!$Record.BO_Account_Name__c}.
+New Subscription Activation Date: {!$Record.Subscription_Activation_Date__c}
+Salesforce Record: https://storehub.lightning.force.com/lightning/r/Onboarding_Trainer__c/{!$Record.Id}/view</text>
+    </textTemplates>
+    <textTemplates>
+        <name>RequestText</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Subscription Activation Request from MSM
+BO Account Name : {!$Record.BO_Account_Name__c}
+Subscription Activation Date : {!$Record.Subscription_Activation_Date__c}</text>
+    </textTemplates>
+    <variables>
+        <name>Contact</name>
+        <apexClass>ExternalService__CreateSuccessTicket_CreateTicket_IN_body_contacts</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ContactBody</name>
+        <apexClass>ExternalService__CreateSuccessTicket_CreateTicket_IN_body_contacts</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>IntercomBody</name>
+        <apexClass>ExternalService__CreateSuccessTicket_CreateTicket_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ReopenConversationBody</name>
+        <apexClass>ExternalService__ManageIntercomConversation_Reopenx20Conversation_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ReplySuccessTicketBody</name>
+        <apexClass>ExternalService__ReplySuccessTicket_ReplySuccessTicket_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SnoozeIntercomConversationBody</name>
+        <apexClass>ExternalService__SnoozeIntercomConversation_SnoozeIntercomConversation_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SubscriptionActivationTicketId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>UpdateTicketBody</name>
+        <apexClass>ExternalService__UpdateIntercomTicket_Updatex20Existingx20Subscriptionx20Activationx20Ticket_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

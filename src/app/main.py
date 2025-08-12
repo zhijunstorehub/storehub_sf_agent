@@ -17,22 +17,27 @@ import argparse
 import logging
 import json
 from typing import List, Optional
+from pathlib import Path
 from tqdm import tqdm
 from dotenv import load_dotenv
+
+# Add src directory to Python path for imports
+src_root = Path(__file__).parent.parent
+sys.path.insert(0, str(src_root))
 
 # Load environment variables from .env file
 load_dotenv()
 
 # Import our custom modules
-from .extractor.metadata_extractor import MetadataExtractor
-from .services.analysis_service import AnalysisService
-from .db.database_service import DatabaseService
+from app.extractor.metadata_extractor import MetadataExtractor
+from app.services.enhanced_analysis_service import EnhancedAnalysisService
+from app.db.database_service import DatabaseService
 
 # Set up logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-def process_sobject(sobject_name: str, extractor: MetadataExtractor, analysis_service: AnalysisService, db_service: DatabaseService):
+def process_sobject(sobject_name: str, extractor: MetadataExtractor, analysis_service: EnhancedAnalysisService, db_service: DatabaseService):
     """
     Describes a single SObject, analyzes its fields, and saves them to the database.
 
@@ -87,8 +92,7 @@ def run_pipeline(org_alias: str, db_path: str, limit: int = None, objects: list 
     logger.info("Starting Salesforce metadata analysis pipeline...")
     
     # Initialize services
-    # In a real app, the API key would be managed more securely (e.g., env variables, secret manager)
-    analysis_service = AnalysisService(api_key="YOUR_GEMINI_API_KEY_HERE")
+    analysis_service = EnhancedAnalysisService(api_key=os.getenv("GOOGLE_API_KEY"))
     
     with DatabaseService(db_path=db_path) as db_service:
         db_service.create_metadata_table()

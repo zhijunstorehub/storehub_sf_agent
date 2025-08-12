@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_CSAT_Email_Test</name>
+        <label>Onboarding__c.Send_CSAT_Email_Test</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Onboarding__c.Send_CSAT_Email_Test</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Onboarding__c.Send_CSAT_Email_Test</nameSegment>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Send CSAT Email Test workflow rule
+Workflow rule description: Send CSAT Email to merchant on Go Live Stage&quot;</description>
+    <label>Send CSAT Email Test</label>
+    <migratedFromWorkflowRuleName>Send CSAT Email Test</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_CSAT_Email_Test</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Onboarding_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Go Live</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>BO_Account_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>oseinternaltest</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Planned_Go_Live_Date__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <dateValue>2022-05-13</dateValue>
+            </value>
+        </filters>
+        <object>Onboarding__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

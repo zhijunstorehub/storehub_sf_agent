@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Create_Intercom_Ticket_to_MSM</name>
+        <label>Create Intercom Ticket to MSM</label>
+        <locationX>336</locationX>
+        <locationY>878</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <stringValue>msm.my@storehub.com,ba@storehub.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>marketing@storehub.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Engage Subscription Checkout Attempt</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>TicketTemplate</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Account</name>
+        <label>Check Account</label>
+        <locationX>336</locationX>
+        <locationY>278</locationY>
+        <defaultConnector>
+            <targetReference>Create_Intercom_Ticket_to_MSM</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Account_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Account</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Engage_Record</targetReference>
+            </connector>
+            <label>Account Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Engage_Record</name>
+        <label>Check Engage Record</label>
+        <locationX>182</locationX>
+        <locationY>494</locationY>
+        <defaultConnector>
+            <targetReference>Create_Intercom_Ticket_to_MSM</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Engage_Record_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Engage_Record</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Engage_Record</targetReference>
+            </connector>
+            <label>Engage Record Exist</label>
+        </rules>
+    </decisions>
+    <description>Re-formatted ticket template.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>SF_Account_Record_BO_Account_Name</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ ISNULL({!Get_Account.Id}),
+   &quot;Not found.&quot;,
+   {!Get_Account.BO_Account_Name__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>SF_Account_Record_Industry</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ ISNULL({!Get_Account.Id}),
+   &quot;Not found.&quot;,
+   TEXT({!Get_Account.Industry})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>SF_Account_Record_URL</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ ISNULL({!Get_Account.Id}),
+   &quot;Not found.&quot;,
+   &quot;https://storehub.lightning.force.com/lightning/r/Account/&quot;+{!Get_Account.Id}+&quot;/view&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>SF_Engage_Record_URL</name>
+        <dataType>String</dataType>
+        <expression>IF(
+ ISNULL({!Get_Engage_Record.Id}),
+  &quot;Not found.&quot;,
+  &quot;https://storehub.lightning.force.com/lightning/r/Engage__c/&quot;+{!Get_Engage_Record.Id}+&quot;/view&quot;
+)</expression>
+    </formulas>
+    <interviewLabel>Userflow Integration - Engage Subscription Checkout {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Userflow Integration - Engage Subscription Checkout</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>336</locationX>
+        <locationY>170</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BO_Account_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.backoffice_name__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Engage_Record</name>
+        <label>Get Engage Record</label>
+        <locationX>182</locationX>
+        <locationY>386</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Engage_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Engage__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Engage_Record</name>
+        <label>Update Engage Record</label>
+        <locationX>50</locationX>
+        <locationY>602</locationY>
+        <connector>
+            <targetReference>Create_Intercom_Ticket_to_MSM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Engage_Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Potential_Engage_Subscribe__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Engage__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <object>userflow__e</object>
+        <triggerType>PlatformEvent</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>TicketTemplate</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;This is an automated ticket which is created to alert MSM when a Merchant attempted but did not complete the checkout flow for Engage Subscription in their Backoffice. Please reach out to Merchant for additional support.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;&lt;u&gt;Backoffice Information&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;BO Account: {!$Record.backoffice_name__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;&lt;u&gt;Salesforce Information&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Account Record: {!SF_Account_Record_URL}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Engage Record: {!SF_Engage_Record_URL}&lt;/p&gt;&lt;p&gt;Industry: {!SF_Account_Record_Industry}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</text>
+    </textTemplates>
+</Flow>

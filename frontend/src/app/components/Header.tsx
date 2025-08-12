@@ -7,7 +7,7 @@ import Image from 'next/image';
 
 const platforms = [
   { name: 'Salesforce', icon: '/salesforce-logo.svg', href: '/platform/salesforce' },
-  { name: 'Chargebee', icon: '/chargebee-logo.svg', href: '/platform/chargebee' },
+  { name: 'Chargebee', icon: '/chargebee-logo.png', href: '/platform/chargebee' },
   { name: 'Redshift', icon: '/redshift-logo.svg', href: '/platform/redshift' },
   { name: 'AWS', icon: '/aws-logo.svg', href: '/platform/aws' },
 ];
@@ -28,6 +28,9 @@ const Header = () => {
           </Link>
           <Link href="/platform" className="nav-item">
             Platforms
+          </Link>
+          <Link href="/analysis-status" className="nav-item">
+            Analysis Status
           </Link>
         </nav>
       </div>

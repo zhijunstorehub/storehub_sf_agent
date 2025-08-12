@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>By checking the first letter of the Cleaned Subject, determine the Latest Meeting Status. If none of the keyword are matched, treat Meeting as Pending by default.</description>
+        <name>Check_Latest_Meeting_Status</name>
+        <label>Check Latest Meeting Status</label>
+        <locationX>578</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Copy_4_of_Update_Lead</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Reschedule</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>FirstLetterofCleanedSubject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>R</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Lead</targetReference>
+            </connector>
+            <label>Reschedule</label>
+        </rules>
+        <rules>
+            <name>No_Show</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>FirstLetterofCleanedSubject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>N</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_3_of_Update_Lead</targetReference>
+            </connector>
+            <label>No Show</label>
+        </rules>
+        <rules>
+            <name>Attempted_Contact</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>FirstLetterofCleanedSubject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>A</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_2_of_Update_Lead</targetReference>
+            </connector>
+            <label>Attempted Contact</label>
+        </rules>
+        <rules>
+            <name>Confirmed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>FirstLetterofCleanedSubject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>C</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Update_Lead</targetReference>
+            </connector>
+            <label>Confirmed</label>
+        </rules>
+    </decisions>
+    <description>Change decision paths condition to determine Meeting Status by the 1st letter in the CleanedSubject: &quot;A&quot; = Attempted Contact, &quot;R&quot; = Reschedule, &quot;C&quot; = Confirmed, &quot;N&quot; = No Show</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FirstLetterofCleanedSubject</name>
+        <dataType>String</dataType>
+        <expression>LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Subject},&quot; &quot;,&quot;&quot;),&quot;(&quot;,&quot;&quot;),&quot;)&quot;,&quot;&quot;),&quot;:&quot;,&quot;&quot;),&quot;-&quot;,&quot;&quot;),1)</expression>
+    </formulas>
+    <interviewLabel>Meeting - Latest BC Meeting Status {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Meeting - Latest BC Meeting Status</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_1_of_Update_Lead</name>
+        <label>Update Lead</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Latest_Meeting_Status__c</field>
+            <value>
+                <stringValue>Confirmed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_2_of_Update_Lead</name>
+        <label>Update Lead</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Latest_Meeting_Status__c</field>
+            <value>
+                <stringValue>Attempted Contact</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_3_of_Update_Lead</name>
+        <label>Update Lead</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Latest_Meeting_Status__c</field>
+            <value>
+                <stringValue>No Show</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_4_of_Update_Lead</name>
+        <label>Update Lead</label>
+        <locationX>1106</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Latest_Meeting_Status__c</field>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Lead</name>
+        <label>Update Lead</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Latest_Meeting_Status__c</field>
+            <value>
+                <stringValue>Reschedule</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Latest_Meeting_Status</targetReference>
+        </connector>
+        <filterFormula>AND(
+   CONTAINS({!$Record.Subject},&quot;Demo&quot;),
+   OR(
+      CONTAINS({!$Record.Owner:User.Profile.Name},&quot;SC &amp; BC&quot;),
+      CONTAINS({!$Record.Owner:User.ProfileId},&quot;00e2w000000dENq&quot;),
+      CONTAINS({!$Record.Owner:User.Profile.Name},&quot;Sales - Team Lead&quot;),
+      CONTAINS({!$Record.Owner:User.ProfileId},&quot;00e2w000000dCcd&quot;)
+   )
+)</filterFormula>
+        <object>Event</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Onboarding_Merchant_Onboarding_Email</name>
+        <label>Onboarding__c.Onboarding_Merchant_Onboarding_Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Onboarding__c.Onboarding_Merchant_Onboarding_Email</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Onboarding__c.Onboarding_Merchant_Onboarding_Email</nameSegment>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Onboarding Merchant Onboarding Email workflow rule
+Workflow rule description: Email Success Playbook&quot;</description>
+    <label>Onboarding Merchant Onboarding Email</label>
+    <migratedFromWorkflowRuleName>Onboarding Merchant Onboarding Email</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Onboarding_Merchant_Onboarding_Email</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Onboarding_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Merchant Onboarding</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>VIP_Onboarding__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Paid</stringValue>
+            </value>
+        </filters>
+        <object>Onboarding__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Profile</name>
+        <label>Profile</label>
+        <locationX>446</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Sales_Coordinator</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>varProfileName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sales Coordinator</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varProfileName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sales SC - Team Lead</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_SC_Name</targetReference>
+            </connector>
+            <label>Sales Coordinator</label>
+        </rules>
+        <rules>
+            <name>Business_Consultant</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varProfileName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Business Consultant</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_BC_Name</targetReference>
+            </connector>
+            <label>Business Consultant</label>
+        </rules>
+        <rules>
+            <name>Account_Executive</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varProfileName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SC &amp; BC</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_AE_Name</targetReference>
+            </connector>
+            <label>Account Executive</label>
+        </rules>
+    </decisions>
+    <description>- Updated a new outcome to update AE name by referencing to newer &apos;SC &amp; BC&apos; Profile instead of &apos;Business Consultants&apos;
+
+4 December 2024:
+- Updated Sales SC - Team Lead to be updated as SC Name
+
+3 Feb 2025:
+- Change the operator for Sales SC - Team Lead</description>
+    <environments>Default</environments>
+    <interviewLabel>Lead Update SC BC Name Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead Update SC BC Name Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_AE_Name</name>
+        <label>Update AE Name</label>
+        <locationX>578</locationX>
+        <locationY>242</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varLeadId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>BC_Name__c</field>
+            <value>
+                <elementReference>varOwnerID</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Lead Update SC BC Name Flow</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_BC_Name</name>
+        <label>Update BC Name</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varLeadId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>BC_Name__c</field>
+            <value>
+                <elementReference>varOwnerID</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Lead Update SC BC Name Flow</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_SC_Name</name>
+        <label>Update SC Name</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varLeadId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Lead Update SC BC Name Flow</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SC_name__c</field>
+            <value>
+                <elementReference>varOwnerID</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Profile</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varLeadId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varOwnerID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varProfileName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

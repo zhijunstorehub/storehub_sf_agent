@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Related_Fields_to_Variables</name>
+        <label>Assign Related Fields to Variables</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>BC_Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Grab_Lead_Related_to_the_Meeting.BC_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>store_name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Grab_Lead_Related_to_the_Meeting.Business_Store_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Subject_Template_Decider</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Subject_Template_Decider</name>
+        <label>Subject Template Decider</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>F2F</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>F2F Storehub Demo</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Meeting_Title_1</targetReference>
+            </connector>
+            <label>F2F</label>
+        </rules>
+        <rules>
+            <name>Online</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Online Storehub Demo</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Meeting_Title</targetReference>
+            </connector>
+            <label>Online</label>
+        </rules>
+    </decisions>
+    <description>Changes 28 May (Ivan):
+1. Changed Message Template from Rich Text to Plain Text</description>
+    <environments>Default</environments>
+    <interviewLabel>Meeting - Auto Populate Subject Title {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Meeting - Auto Populate Subject Title</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Grab_Lead_Related_to_the_Meeting</name>
+        <label>Grab Lead Related to the Meeting</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Related_Fields_to_Variables</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Meeting_Title</name>
+        <label>Update Meeting Title</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Subject</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>Online Storehub Demo</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>F2FSubjectTemplate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Meeting_Title_1</name>
+        <label>Update Meeting Title</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Subject</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>F2F Storehub Demo</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>F2FSubjectTemplate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Grab_Lead_Related_to_the_Meeting</targetReference>
+        </connector>
+        <object>Event</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>F2FSubjectTemplate</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>F2F Storehub Demo: {!$Record.Assigned_To_Name__c} &amp; {!store_name}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>OnlineSubjectTemplate</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Online Storehub Demo: {!$Record.Assigned_To_Name__c} &amp; {!store_name}</text>
+    </textTemplates>
+    <variables>
+        <name>BC_Name</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>store_name</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

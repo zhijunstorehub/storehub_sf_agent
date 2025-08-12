@@ -46,32 +46,32 @@ export const ProjectNode = memo(({ data }: NodeProps<ProjectNodeData>) => {
   const StatusIcon = config.icon;
 
   return (
-    <div className={`bg-white border-2 ${config.borderColor} rounded-lg p-4 min-w-[280px] max-w-[320px] shadow-lg backdrop-blur-sm ${config.bgColor}`}>
+    <div className={`bg-white/95 border-2 ${config.borderColor} rounded-lg p-4 min-w-[320px] max-w-[360px] shadow-xl backdrop-blur-sm ${config.bgColor} hover:shadow-2xl transition-all duration-200`}>
       <Handle type="target" position={Position.Top} className="!bg-gray-400" />
       <Handle type="target" position={Position.Left} className="!bg-gray-400" />
       
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-lg font-bold text-gray-900 truncate">{data.title}</h3>
-        <div className={`flex items-center space-x-1 px-2 py-1 rounded-full ${config.color}/20 border ${config.borderColor}`}>
+        <h3 className="text-xl font-bold text-gray-900 leading-tight">{data.title}</h3>
+        <div className={`flex items-center space-x-1 px-3 py-1 rounded-full ${config.color}/20 border ${config.borderColor}`}>
           <StatusIcon className={`w-4 h-4 ${config.textColor}`} />
-          <span className={`text-xs font-semibold ${config.textColor} capitalize`}>{data.status}</span>
+          <span className={`text-sm font-bold ${config.textColor} capitalize`}>{data.status}</span>
         </div>
       </div>
       
       {/* Description */}
-      <p className="text-sm text-gray-800 mb-4 leading-relaxed font-medium">{data.description}</p>
+      <p className="text-base text-gray-800 mb-4 leading-relaxed font-medium">{data.description}</p>
       
       {/* Progress Bar */}
       {data.progress && (
         <div className="mb-4">
-          <div className="flex justify-between text-xs text-gray-700 mb-1 font-semibold">
+          <div className="flex justify-between text-sm text-gray-700 mb-2 font-bold">
             <span>Progress</span>
             <span>{data.progress}%</span>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
+          <div className="w-full bg-gray-200 rounded-full h-3 shadow-inner">
             <div 
-              className={`h-2 rounded-full transition-all duration-300 ${config.color}`}
+              className={`h-3 rounded-full transition-all duration-500 ${config.color} shadow-sm`}
               style={{ width: `${data.progress}%` }}
             />
           </div>
@@ -79,10 +79,10 @@ export const ProjectNode = memo(({ data }: NodeProps<ProjectNodeData>) => {
       )}
       
       {/* Features */}
-      <div className="space-y-1">
+      <div className="space-y-2">
         {data.features.map((feature, index) => (
-          <div key={index} className="text-xs text-gray-800 flex items-start font-medium">
-            <span className="mr-2">•</span>
+          <div key={index} className="text-sm text-gray-800 flex items-start font-semibold leading-relaxed">
+            <span className="mr-2 text-gray-600">•</span>
             <span>{feature}</span>
           </div>
         ))}

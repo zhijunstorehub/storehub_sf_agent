@@ -27,18 +27,17 @@ const nodeTypes = {
 };
 
 const initialNodes: Node[] = [
-  // === HISTORICAL LAYER (Far Left) ===
+  // === LEFT-TO-RIGHT FLOW: Evolution Timeline ===
   {
     id: 'poc-archive',
     type: 'project',
-    position: { x: 50, y: 350 },
+    position: { x: 100, y: 200 },
     data: {
       title: 'POC Archive',
       status: 'archived',
-      description: 'Complete development journey and experimentation',
+      description: 'Development journey and experimentation',
       features: [
-        '📚 All experimental approaches',
-        '📚 10,000+ Salesforce metadata files',
+        '📚 Experimental approaches',
         '📚 Multiple parsing attempts',
         '📚 Learning documentation'
       ],
@@ -46,32 +45,14 @@ const initialNodes: Node[] = [
     },
   },
 
-  // === FOUNDATION LAYER (Top, well spaced) ===
-  {
-    id: 'tech-stack',
-    type: 'techStack',
-    position: { x: 650, y: 50 },
-    data: {
-      title: 'Technology Stack',
-      technologies: {
-        'LLM': 'Google Gemini',
-        'Database': 'Neo4j Aura Cloud',
-        'Backend': 'Python + Poetry',
-        'Architecture': 'GraphRAG',
-        'Interface': 'Rich CLI'
-      }
-    },
-  },
-
-  // === PRODUCTION LAYER (Center, main focus) ===
   {
     id: 'ai-colleague-v1',
     type: 'project',
-    position: { x: 650, y: 330 },
+    position: { x: 550, y: 200 },
     data: {
       title: 'AI Colleague V1.0',
-      status: 'production',
-      description: 'LLM-powered semantic flow analysis with Neo4j GraphRAG',
+      status: 'archived',
+      description: 'Neo4j GraphRAG semantic analysis',
       features: [
         '✅ Semantic Understanding',
         '✅ Neo4j Knowledge Graph', 
@@ -82,84 +63,117 @@ const initialNodes: Node[] = [
     },
   },
 
-  // === ACTIVE COMPONENTS (Right side, well spaced) ===
   {
-    id: 'semantic-layer',
+    id: 'ai-colleague-v3',
     type: 'project',
-    position: { x: 1100, y: 200 },
+    position: { x: 1000, y: 200 },
     data: {
-      title: 'Semantic Layer',
-      status: 'active',
-      description: 'Business context understanding and natural language processing',
+      title: 'AI Colleague V3.0',
+      status: 'production',
+      description: 'Multi-platform metadata intelligence',
       features: [
-        '✅ Business Context Understanding',
-        '✅ Natural Language Processing',
-        '✅ Query Translation',
-        '⚠️ Access Control (Planned)'
+        '✅ 35+ Metadata Types',
+        '✅ Next.js Frontend + AI Chat',
+        '✅ FastAPI Backend (40+ endpoints)',
+        '✅ Multi-platform Architecture'
       ],
-      progress: 75
-    },
-  },
-  
-  {
-    id: 'data-sources',
-    type: 'project',
-    position: { x: 650, y: 680 },
-    data: {
-      title: 'Data Sources',
-      status: 'expanding',
-      description: 'Multi-system integration for comprehensive analysis',
-      features: [
-        '✅ Salesforce Flows',
-        '⚠️ Metabase (Planned)',
-        '⚠️ Chargebee (Planned)',
-        '⚠️ Intercom (Planned)'
-      ],
-      progress: 25
+      progress: 100
     },
   },
 
-  // === FUTURE VISION LAYER (Far right, well spaced) ===
+  // === SUPPORTING COMPONENTS (Positioned around main flow) ===
   {
-    id: 'enterprise-orchestration',
-    type: 'vision',
-    position: { x: 1550, y: 150 },
+    id: 'tech-stack',
+    type: 'techStack',
+    position: { x: 1000, y: 50 },
     data: {
-      title: 'Enterprise Intelligence Orchestration',
-      status: 'planned',
-      description: 'Complete AI-driven business intelligence platform',
-      layers: [
-        'AI Agent Layer',
-        'Semantic Layer', 
-        'Autonomous Operations',
-        'Data Sources Integration'
+      title: 'Technology Stack',
+      technologies: {
+        'Frontend': 'Next.js + TypeScript',
+        'Backend': 'FastAPI + Python',
+        'Database': 'Supabase PostgreSQL',
+        'AI': 'Google Gemini',
+        'Architecture': 'Multi-platform'
+      }
+    },
+  },
+
+  {
+    id: 'semantic-layer',
+    type: 'project',
+    position: { x: 1000, y: 400 },
+    data: {
+      title: 'Semantic Intelligence',
+      status: 'production',
+      description: 'AI-powered business context understanding',
+      features: [
+        '✅ Natural Language Queries',
+        '✅ Business Context Analysis',
+        '✅ Cross-platform Relationships',
+        '✅ Confidence Scoring'
       ],
-      timeline: '2024-2025'
+      progress: 90
+    },
+  },
+
+  {
+    id: 'multi-platform',
+    type: 'project',
+    position: { x: 1450, y: 200 },
+    data: {
+      title: 'Multi-Platform Sources',
+      status: 'expanding',
+      description: 'Unified metadata across tech stack',
+      features: [
+        '✅ Salesforce (Complete)',
+        '✅ Database Schema Ready',
+        '⚠️ Chargebee Integration',
+        '⚠️ BigQuery, Intercom, AWS'
+      ],
+      progress: 60
+    },
+  },
+
+  // === FUTURE VISION (Far right) ===
+  {
+    id: 'semantic-platform',
+    type: 'vision',
+    position: { x: 1450, y: 50 },
+    data: {
+      title: 'Semantic Layer Platform',
+      status: 'planned',
+      description: 'Complete business intelligence semantic layer',
+      layers: [
+        '🤖 MCP Integration Protocol',
+        '🔄 Revenue Attribution Engine', 
+        '📊 Customer Intelligence 360°',
+        '🌐 Cross-platform Glossary'
+      ],
+      timeline: '2025 Q1-Q2'
     },
   },
   
   {
-    id: 'ai-agents',
+    id: 'ai-native-ops',
     type: 'vision',
-    position: { x: 1550, y: 480 },
+    position: { x: 1450, y: 400 },
     data: {
-      title: 'AI Agent Ecosystem',
+      title: 'AI-Native Operations',
       status: 'future',
-      description: 'Specialized agents for different business functions',
+      description: 'Fully automated business intelligence',
       layers: [
-        '💡 Insight Agent',
-        '🚨 Triage Agent', 
-        '👁️ Monitor Agent',
-        '🔧 Fix Agent',
-        '📚 Learn Agent'
+        '🧠 Natural Language Queries',
+        '🔍 Automated Impact Analysis', 
+        '⚡ Real-time Optimization',
+        '🎯 Predictive Intelligence'
       ],
-      timeline: 'V2.0+'
+      timeline: 'V4.0+'
     },
   },
 ];
 
 const initialEdges: Edge[] = [
-  // === EVOLUTION FLOW (Left to Center) ===
+  // === MAIN EVOLUTION FLOW (Left to Right) ===
   {
     id: 'poc-to-v1',
     source: 'poc-archive',
@@ -167,76 +181,93 @@ const initialEdges: Edge[] = [
     type: 'smoothstep',
     animated: true,
     label: 'Evolution',
-    style: { stroke: '#10b981', strokeWidth: 3 }
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#f3f4f6', color: '#374151', fontSize: 12 },
+    style: { stroke: '#6b7280', strokeWidth: 4 }
   },
   
-  // === FOUNDATION CONNECTIONS (Top to Center) ===
   {
-    id: 'tech-to-v1',
+    id: 'v1-to-v3',
+    source: 'ai-colleague-v1',
+    target: 'ai-colleague-v3',
+    type: 'smoothstep',
+    animated: true,
+    label: 'Major Evolution',
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#dcfce7', color: '#166534', fontSize: 12, fontWeight: 'bold' },
+    style: { stroke: '#10b981', strokeWidth: 5 }
+  },
+  
+  {
+    id: 'v3-to-multiplatform',
+    source: 'ai-colleague-v3',
+    target: 'multi-platform',
+    type: 'smoothstep',
+    animated: true,
+    label: 'Extends To',
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#dbeafe', color: '#1e40af', fontSize: 12 },
+    style: { stroke: '#3b82f6', strokeWidth: 4 }
+  },
+  
+  // === SUPPORTING ARCHITECTURE CONNECTIONS ===
+  {
+    id: 'tech-to-v3',
     source: 'tech-stack',
-    target: 'ai-colleague-v1',
+    target: 'ai-colleague-v3',
     type: 'smoothstep',
     label: 'Built With',
-    style: { stroke: '#8b5cf6', strokeWidth: 2 }
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#ede9fe', color: '#7c3aed', fontSize: 11 },
+    style: { stroke: '#8b5cf6', strokeWidth: 3 }
   },
   
-  // === CURRENT SYSTEM ARCHITECTURE (Center outward) ===
   {
-    id: 'v1-to-semantic',
-    source: 'ai-colleague-v1',
+    id: 'v3-to-semantic',
+    source: 'ai-colleague-v3',
     target: 'semantic-layer',
     type: 'smoothstep',
-    label: 'Powers',
-    style: { stroke: '#3b82f6', strokeWidth: 2 }
+    label: 'Implements',
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#dbeafe', color: '#1e40af', fontSize: 11 },
+    style: { stroke: '#3b82f6', strokeWidth: 3 }
   },
   
+  // === FUTURE VISION CONNECTIONS ===
   {
-    id: 'v1-to-data',
-    source: 'ai-colleague-v1',
-    target: 'data-sources',
-    type: 'smoothstep',
-    label: 'Processes',
-    style: { stroke: '#3b82f6', strokeWidth: 2 }
-  },
-  
-  // === FUTURE VISION FLOW (Center to Right) ===
-  {
-    id: 'v1-to-orchestration',
-    source: 'ai-colleague-v1',
-    target: 'enterprise-orchestration',
+    id: 'multiplatform-to-semantic-platform',
+    source: 'multi-platform',
+    target: 'semantic-platform',
     type: 'smoothstep',
     animated: true,
     label: 'Evolves Into',
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#fef3c7', color: '#92400e', fontSize: 11 },
     style: { stroke: '#f59e0b', strokeWidth: 3, strokeDasharray: '8,4' }
   },
   
   {
-    id: 'semantic-to-agents',
+    id: 'semantic-to-ai-ops',
     source: 'semantic-layer',
-    target: 'ai-agents',
+    target: 'ai-native-ops',
     type: 'smoothstep',
     animated: true,
     label: 'Enables',
-    style: { stroke: '#f59e0b', strokeWidth: 2, strokeDasharray: '5,3' }
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#fef3c7', color: '#92400e', fontSize: 11 },
+    style: { stroke: '#f59e0b', strokeWidth: 3, strokeDasharray: '8,4' }
   },
   
   {
-    id: 'agents-to-orchestration',
-    source: 'ai-agents',
-    target: 'enterprise-orchestration',
+    id: 'semantic-platform-to-ai-ops',
+    source: 'semantic-platform',
+    target: 'ai-native-ops',
     type: 'smoothstep',
-    label: 'Part Of',
+    animated: true,
+    label: 'Powers',
+    labelBgPadding: [8, 4],
+    labelBgStyle: { fill: '#fee2e2', color: '#dc2626', fontSize: 11 },
     style: { stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '5,3' }
-  },
-  
-  // === DATA FLOW CONNECTIONS ===
-  {
-    id: 'data-to-semantic',
-    source: 'data-sources',
-    target: 'semantic-layer',
-    type: 'smoothstep',
-    label: 'Feeds',
-    style: { stroke: '#06b6d4', strokeWidth: 1.5 }
   },
 ];
 
@@ -252,7 +283,7 @@ export default function ProjectMap() {
   const proOptions = useMemo(() => ({ hideAttribution: true }), []);
 
   return (
-    <div className="h-screen w-full bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="h-screen w-full bg-gradient-to-br from-slate-50 to-blue-50">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -265,11 +296,14 @@ export default function ProjectMap() {
         proOptions={proOptions}
         className="react-flow-light-theme"
         fitViewOptions={{
-          padding: 0.2,
+          padding: 0.15,
           includeHiddenNodes: false,
-          minZoom: 0.5,
-          maxZoom: 1.5,
+          minZoom: 0.4,
+          maxZoom: 1.2,
         }}
+        defaultViewport={{ x: 0, y: 0, zoom: 0.6 }}
+        minZoom={0.3}
+        maxZoom={1.5}
       >
         <Background 
           color="#e2e8f0" 
@@ -287,11 +321,12 @@ export default function ProjectMap() {
         <Panel position="top-left" className="text-gray-800">
           <div className="bg-white/95 backdrop-blur-sm rounded-lg p-4 border border-gray-200 shadow-lg">
             <h1 className="text-2xl font-bold mb-2 text-blue-600">
-              🤖 AI Colleague Project Evolution
+              🤖 AI Colleague V3: Multi-Platform Evolution
             </h1>
             <p className="text-sm text-gray-600 max-w-sm">
-              Interactive visualization showing the journey from POC to production system 
-              and future vision. Drag, zoom, and click nodes to explore details.
+              Interactive visualization showing the massive evolution from POC to comprehensive 
+              business intelligence platform. Now with 35+ metadata types, modern architecture, 
+              and multi-platform semantic layer foundation.
             </p>
           </div>
         </Panel>

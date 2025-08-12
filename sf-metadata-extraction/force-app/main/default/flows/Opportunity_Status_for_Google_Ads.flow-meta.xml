@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Won_MY</name>
+        <label>Assign Won MY</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lead_Status_for_Google_Ads__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Won - MY</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Commit_Update_on_Picklist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Won_PH</name>
+        <label>Assign Won PH</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lead_Status_for_Google_Ads__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Won - PH</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Commit_Update_on_Picklist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Won_TH</name>
+        <label>Assign Won TH</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lead_Status_for_Google_Ads__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Won - TH</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Commit_Update_on_Picklist</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Criteria_Combination</name>
+        <label>Check Criteria Combination</label>
+        <locationX>446</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Won_MY</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Thailand</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Philippines</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Won_MY</targetReference>
+            </connector>
+            <label>Won MY</label>
+        </rules>
+        <rules>
+            <name>Won_PH</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Philippines</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Won_PH</targetReference>
+            </connector>
+            <label>Won PH</label>
+        </rules>
+        <rules>
+            <name>Won_TH</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Country__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Thailand</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Won_TH</targetReference>
+            </connector>
+            <label>Won TH</label>
+        </rules>
+    </decisions>
+    <description>Marketing is using this picklist field for Google Ads to sync on the Lead Status.</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity - Lead Status G {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Status for Google Ads</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Commit_Update_on_Picklist</name>
+        <label>Commit Update on Picklist</label>
+        <locationX>446</locationX>
+        <locationY>623</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Criteria_Combination</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ready to Onboard</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

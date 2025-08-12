@@ -27,4 +27,22 @@ pip-wheel-metadata/
 
 # IDEs
 .vscode/
-.idea/ 
+.idea/
+
+# Database files (keep schema/migration files, ignore actual data)
+*.db
+!schema*.sql
+!migration*.sql
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+dist/
+build/
+.next/
+
+# OS generated files
+Thumbs.db
+.DS_Store 

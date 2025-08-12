@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Some integrations with external tools is not able to read Salesforce Object ID directly. Workaround to that issue is to have a flow that prints the Lead Case Safe ID into this custom field whenever Lead is Created.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>LeadCaseSafeID</name>
+        <dataType>String</dataType>
+        <expression>CASESAFEID({!$Record.Id})</expression>
+    </formulas>
+    <interviewLabel>Lead - Lead ID for External Integration {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Case Safe ID for External Integration</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Print_Lead_Case_Safe_ID</name>
+        <label>Print Lead Case Safe ID</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Lead_Case_Safe_ID_Text__c</field>
+            <value>
+                <elementReference>LeadCaseSafeID</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Print_Lead_Case_Safe_ID</targetReference>
+        </connector>
+        <filterFormula>ISBLANK({!$Record.Lead_Case_Safe_ID_Text__c})</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

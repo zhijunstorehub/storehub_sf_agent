@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Excluded Philippines and Thailand records</description>
+    <environments>Default</environments>
+    <interviewLabel>Onboarding Trainer - Graduation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Onboarding Trainer - Graduation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Auto_Update_Stage</name>
+        <label>Auto Update Stage</label>
+        <locationX>308</locationX>
+        <locationY>276</locationY>
+        <inputAssignments>
+            <field>Onboarding_Trainer_Stage__c</field>
+            <value>
+                <stringValue>Graduation</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Onboarding_Trainer_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Onboarding Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Merchant_Country__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Philippines</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Merchant_Country__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Thailand</stringValue>
+            </value>
+        </filters>
+        <object>Onboarding_Trainer__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <name>Run_After_60_Days</name>
+            <connector>
+                <targetReference>Auto_Update_Stage</targetReference>
+            </connector>
+            <label>Run After 60 Days</label>
+            <maxBatchSize>1</maxBatchSize>
+            <offsetNumber>60</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Timestamp_Onboarding_Completed__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,1398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Copy_1_of_Send_Email_to_Intercom</name>
+        <label>Send Email to Intercom</label>
+        <locationX>2690</locationX>
+        <locationY>863</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>IntercomRecipient</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>ba@storehub.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>EmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>EmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Inform_DealsClub_PIC_About_Changes</name>
+        <label>Inform DealsClub PIC About Changes</label>
+        <locationX>3218</locationX>
+        <locationY>1163</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <elementReference>Get_Notification_Info.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>DealsClubPIC_Recipient</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderId</name>
+            <value>
+                <elementReference>NotificationSender</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <stringValue>Order {!Get_Order_Info.OrderNumber} for {!Get_Order_Info.Account.Name}</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <stringValue>Click here to review new changes.</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Inform_Finance_Admin_About_Changes</name>
+        <label>Inform Finance Admin About Changes</label>
+        <locationX>3482</locationX>
+        <locationY>1163</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <elementReference>Get_Notification_Info.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>FinanceRecipient</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderId</name>
+            <value>
+                <elementReference>NotificationSender</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <stringValue>Order {!Get_Order_Info.OrderNumber} for {!Get_Order_Info.Account.Name}</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <stringValue>Click here to review new changes.</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Email_to_Intercom</name>
+        <label>Send Email to Intercom</label>
+        <locationX>2162</locationX>
+        <locationY>863</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>IntercomRecipient</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>ba@storehub.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>EmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>EmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Contact_Country</name>
+        <label>Assign Contact Country</label>
+        <locationX>2690</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Contact_Data.Storehub_Country__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Task_Country</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Lead_Country</name>
+        <label>Assign Lead Country</label>
+        <locationX>2162</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Lead_Data.Storehub_Country__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Country</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Finance (005A7000000IEIZIA4), Nikita (005A7000000HyR1IAK), Asshila Ismail (005Q900000BTa3NIAT)</description>
+        <name>Assign_Recipient_ID</name>
+        <label>Assign Recipient ID</label>
+        <locationX>3482</locationX>
+        <locationY>1055</locationY>
+        <assignmentItems>
+            <assignToReference>FinanceRecipient</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>005A7000000IEIZIA4</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FinanceRecipient</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>005A7000000HyR1IAK</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FinanceRecipient</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>005Q900000BTa3NIAT</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Inform_Finance_Admin_About_Changes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Sender_ID</name>
+        <label>Assign Sender ID</label>
+        <locationX>3218</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>NotificationSender</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Copy_1_of_Check_Order_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Assign_Sender_ID</name>
+        <label>Assign Sender ID</label>
+        <locationX>3482</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>NotificationSender</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Copy_1_of_Check_Order_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_2_of_Assign_Recipient_ID</name>
+        <label>Assign Recipient ID</label>
+        <locationX>3218</locationX>
+        <locationY>1055</locationY>
+        <assignmentItems>
+            <assignToReference>DealsClubPIC_Recipient</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>005A7000000HyR1IAK</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Inform_DealsClub_PIC_About_Changes</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Call_Center_Type</name>
+        <label>Check Call Center Type</label>
+        <locationX>314</locationX>
+        <locationY>863</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Aircall</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CallDisposition</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>aircall</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_First_AC_Call_Info</targetReference>
+            </connector>
+            <label>Aircall</label>
+        </rules>
+        <rules>
+            <name>TalkHub</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>TalkHub</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Update_First_AC_Call_Info</targetReference>
+            </connector>
+            <label>TalkHub</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Lead_Status</name>
+        <label>Check Lead Status</label>
+        <locationX>578</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>AC_Status</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Copy_1_of_Get_Lead_Data.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Attempted Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Call_Center_Type</targetReference>
+            </connector>
+            <label>AC Status</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Owner_Status</name>
+        <label>Check Owner Status</label>
+        <locationX>3350</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Assign_Sender_ID</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Active</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner:User.IsActive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Sender_ID</targetReference>
+            </connector>
+            <label>Active</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_1_of_Check_Order_Type</name>
+        <label>Check Order Type</label>
+        <locationX>3350</locationX>
+        <locationY>947</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Recipient_ID</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other Order Types</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_DealsClub_Order_Type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Order_Info.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Deals Club Order</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_2_of_Assign_Recipient_ID</targetReference>
+            </connector>
+            <label>DealsClub Order Type</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Reschedule_Sequence</name>
+        <label>Reschedule Sequence</label>
+        <locationX>1502</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Reschedule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Reschedule #1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Reason_1_to_Task</targetReference>
+            </connector>
+            <label>Reschedule #1</label>
+        </rules>
+        <rules>
+            <name>Reschedule_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reschedule #2</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Reason_2_to_Task</targetReference>
+            </connector>
+            <label>Reschedule #2</label>
+        </rules>
+        <rules>
+            <name>Reschedule_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reschedule #3</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Reason_3_to_Task</targetReference>
+            </connector>
+            <label>Reschedule #3</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Created_Source</name>
+        <label>Task Created Source</label>
+        <locationX>2624</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00Q</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_Subject</targetReference>
+            </connector>
+            <label>Lead</label>
+        </rules>
+        <rules>
+            <name>Contacts</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>003</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_Subject_0</targetReference>
+            </connector>
+            <label>Contacts</label>
+        </rules>
+        <rules>
+            <name>Orders</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WhatId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>801</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Order_Info</targetReference>
+            </connector>
+            <label>Orders</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Subject</name>
+        <label>Task Subject</label>
+        <locationX>1502</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Other Subjects</defaultConnectorLabel>
+        <rules>
+            <name>Call_Tasks</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TaskSubtype</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Call</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Get_Lead_Data</targetReference>
+            </connector>
+            <label>Call Tasks</label>
+        </rules>
+        <rules>
+            <name>Reschedules</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Reschedule #</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reschedule_Sequence</targetReference>
+            </connector>
+            <label>Reschedules</label>
+        </rules>
+        <rules>
+            <name>Intercom_Push</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Intercom Use Only</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Lead_Data</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Intercom Push</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Subject_0</name>
+        <label>Task Subject</label>
+        <locationX>2822</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Other Subjects</defaultConnectorLabel>
+        <rules>
+            <name>Intercom_Push_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Intercom Use Only</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Contact_Data</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Intercom Push</label>
+        </rules>
+    </decisions>
+    <description>Added asshila.ismail@storehub.com as FinanceRecipients</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BR</name>
+        <dataType>String</dataType>
+        <expression>BR()</expression>
+    </formulas>
+    <formulas>
+        <name>EmailBody</name>
+        <dataType>String</dataType>
+        <expression>IF(
+AND(
+ {!$Record.Country__c}=&quot;Philippines&quot;,
+ CONTAINS({!$Record.Subject},&quot;Request to Onboarding team&quot;)
+ ),
+ {!PHCustomerSuccessBody},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to Renewals team&quot;)
+ ),
+{!GrowthBody},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+ {!$Record.Country__c}!=&quot;Philippines&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to Onboarding team&quot;)
+ ),
+{!MYCustomerSuccessBody},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to MSM Team&quot;)
+ ),
+{!MYMSMBody},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+  NOT(ISNULL({!$Record.Subject})),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Onboarding team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Renewals team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Activations team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to MSM Team&quot;))
+ ),
+{!MYCareBody},
+IF(
+AND(
+ {!$Record.Country__c}=&quot;Thailand&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to Onboarding team&quot;),
+  CONTAINS({!$Record.Subject},&quot;Request to Renewals team&quot;)
+ ),
+{!THCSMBody},
+IF(
+AND(
+ {!$Record.Country__c}=&quot;Thailand&quot;,
+  NOT(ISNULL({!$Record.Subject})),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Onboarding team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Renewals team&quot;))
+ ),
+{!THCareBody},
+&quot;&quot;
+)))))))</expression>
+    </formulas>
+    <formulas>
+        <name>EmailSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;[&quot; + {!$Record.Country__c} + &quot;] &quot; + {!$Record.Subject} + &quot; | &quot; + TEXT({!$Record.Internal_Escalation_Request_Type__c})</expression>
+    </formulas>
+    <formulas>
+        <name>FirstACCallGap</name>
+        <dataType>Number</dataType>
+        <expression>DATETIMEVALUE({!$Record.CreatedDate})-{!Copy_1_of_Get_Lead_Data.Status_Attempted_Contact_Timestamp__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>FormattedBody</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE({!$Record.Description}, {!BR}, &apos;&lt;br&gt;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>IntercomRecipient</name>
+        <dataType>String</dataType>
+        <expression>IF(
+AND(
+ {!$Record.Country__c}=&quot;Philippines&quot;,
+ CONTAINS({!$Record.Subject},&quot;Request to Onboarding Team&quot;)
+ ),
+ &quot;ph.customersuccess@storehub.com,&quot; + {!$User.Email},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to Renewals Team&quot;)
+ ),
+&quot;growth@storehub.com,&quot; + {!$User.Email},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+ {!$Record.Country__c}!=&quot;Philippines&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to Onboarding Team&quot;)
+ ),
+&quot;my.customersuccess@storehub.com,&quot; + {!$User.Email},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+  CONTAINS({!$Record.Subject},&quot;Request to MSM Team&quot;)
+ ),
+&quot;msm.my@storehub.com,&quot; + {!$User.Email},
+IF(
+AND(
+ {!$Record.Country__c}!=&quot;Thailand&quot;,
+  NOT(ISNULL({!$Record.Subject})),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Onboarding Team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Renewals Team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Activations Team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to MSM Team&quot;))
+ ),
+&quot;care@storehub.com,&quot; + {!$User.Email},
+IF(
+AND(
+ {!$Record.Country__c}=&quot;Thailand&quot;,
+ OR(
+  CONTAINS({!$Record.Subject},&quot;Request to Onboarding Team&quot;),
+  CONTAINS({!$Record.Subject},&quot;Request to Renewals Team&quot;)
+ )
+ ),
+&quot;th.csm@storehub.com,&quot; + {!$User.Email},
+IF(
+AND(
+ {!$Record.Country__c}=&quot;Thailand&quot;,
+  NOT(ISNULL({!$Record.Subject})),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Onboarding Team&quot;)),
+  NOT(CONTAINS({!$Record.Subject},&quot;Request to Renewals Team&quot;))
+ ),
+&quot;care.th@storehub.com,&quot; + {!$User.Email},
+&quot;&quot;
+)))))))</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>This is required to counter the possibility of 2nd call being logged at the same minute or later than lead getting move to AC Status.</description>
+        <name>OneMinuteAfterAC</name>
+        <dataType>DateTime</dataType>
+        <expression>{!Copy_1_of_Get_Lead_Data.Status_Attempted_Contact_Timestamp__c}+0.000694444</expression>
+    </formulas>
+    <interviewLabel>Task/Meeting Related {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Task/Meeting Related</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Copy_1_of_Get_Lead_Data</name>
+        <label>Get Lead Data</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Lead_Timestamp_to_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Contact_Data</name>
+        <label>Get Contact Data</label>
+        <locationX>2690</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Contact_Country</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Lead_Data</name>
+        <label>Get Lead Data</label>
+        <locationX>2162</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Lead_Country</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Notification_Info</name>
+        <label>Get Notification Info</label>
+        <locationX>3350</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Owner_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Changes_Made_In_Orders</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CustomNotificationType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Order_Info</name>
+        <label>Get Order Info</label>
+        <locationX>3350</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Notification_Info</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Order</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Copy_1_of_Update_AC_Timestamp_to_Task</name>
+        <label>Update AC Timestamp to Task</label>
+        <locationX>314</locationX>
+        <locationY>1187</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Lead_Status_AC_Timestamp__c</field>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Status_Attempted_Contact_Timestamp__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_1_of_Update_First_AC_Call_Info</name>
+        <label>Update First AC Call Info</label>
+        <locationX>314</locationX>
+        <locationY>971</locationY>
+        <connector>
+            <targetReference>Copy_3_of_Update_First_AC_Call_Info</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>First_AC_Call__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>First_AC_Call_Task_ID__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>First_AC_Call__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Continuous update to all other fields other than the First AC Call timestamp from the specific Activity ID</description>
+        <name>Copy_2_of_Update_First_AC_Call_Info</name>
+        <label>Update First AC Call Info</label>
+        <locationX>50</locationX>
+        <locationY>1079</locationY>
+        <connector>
+            <targetReference>Update_AC_Timestamp_to_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>First_AC_Call_Task_ID__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>First_AC_Call_Duration__c</field>
+            <value>
+                <elementReference>$Record.CallDurationInSeconds</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>First_AC_Call_Result__c</field>
+            <value>
+                <elementReference>$Record.CallDisposition</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Continuous update to all other fields other than the First AC Call timestamp from the specific Activity ID</description>
+        <name>Copy_3_of_Update_First_AC_Call_Info</name>
+        <label>Update First AC Call Info</label>
+        <locationX>314</locationX>
+        <locationY>1079</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Update_AC_Timestamp_to_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>First_AC_Call_Task_ID__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>First_AC_Call_Duration__c</field>
+            <value>
+                <elementReference>$Record.CallDurationInSeconds</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>First_AC_Call_Result__c</field>
+            <value>
+                <elementReference>$Record.CallDisposition</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_AC_Timestamp_to_Task</name>
+        <label>Update AC Timestamp to Task</label>
+        <locationX>50</locationX>
+        <locationY>1187</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Lead_Status_AC_Timestamp__c</field>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Status_Attempted_Contact_Timestamp__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Country</name>
+        <label>Update Country</label>
+        <locationX>2162</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>Send_Email_to_Intercom</targetReference>
+        </connector>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_First_AC_Call_Info</name>
+        <label>Update First AC Call Info</label>
+        <locationX>50</locationX>
+        <locationY>971</locationY>
+        <connector>
+            <targetReference>Copy_2_of_Update_First_AC_Call_Info</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>First_AC_Call__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>First_AC_Call_Task_ID__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>First_AC_Call__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Lead_Timestamp_to_Task</name>
+        <label>Update Lead Timestamp to Task</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Check_Lead_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Lead_Created_Date_Time__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Lead_Created_Date_Time__c</field>
+            <value>
+                <elementReference>Copy_1_of_Get_Lead_Data.Status_New_Timestamp__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reason_1_to_Lead</name>
+        <label>Update Reason 1 to Lead</label>
+        <locationX>1106</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Reschedule_Reason_1__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Tasks - RS Reason 1</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reschedule_Reason_1__c</field>
+            <value>
+                <elementReference>$Record.Reschedule_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reason_1_to_Task</name>
+        <label>Update Reason 1 to Task</label>
+        <locationX>1106</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Update_Reason_1_to_Lead</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Reschedule_Reason_1__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Reschedule_Reason_1__c</field>
+            <value>
+                <elementReference>$Record.Reschedule_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reason_2_to_Lead</name>
+        <label>Update Reason 2 to Lead</label>
+        <locationX>1370</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Reschedule_Reason_2__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Tasks - RS Reason 2</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reschedule_Reason_2__c</field>
+            <value>
+                <elementReference>$Record.Reschedule_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reason_2_to_Task</name>
+        <label>Update Reason 2 to Task</label>
+        <locationX>1370</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Update_Reason_2_to_Lead</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Reschedule_Reason_2__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Reschedule_Reason_2__c</field>
+            <value>
+                <elementReference>$Record.Reschedule_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reason_3_to_Lead</name>
+        <label>Update Reason 3 to Lead</label>
+        <locationX>1634</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Reschedule_Reason_3__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Tasks - RS Reason 3</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reschedule_Reason_3__c</field>
+            <value>
+                <elementReference>$Record.Reschedule_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reason_3_to_Task</name>
+        <label>Update Reason 3 to Task</label>
+        <locationX>1634</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Update_Reason_3_to_Lead</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Reschedule_Reason_3__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Reschedule_Reason_3__c</field>
+            <value>
+                <elementReference>$Record.Reschedule_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Task_Country</name>
+        <label>Update Task Country</label>
+        <locationX>2690</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Send_Email_to_Intercom</targetReference>
+        </connector>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>2498</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Task_Created_Source</targetReference>
+        </connector>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>GrowthBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To Renewals:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Renewals Team and Sales Team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>MYCareBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To Care:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Care Team and Sales Team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>MYCustomerSuccessBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To Onboarding:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Onboarding Team and Sales Team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>MYMSMBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To MSM:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Activations Team and Sales Team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>PHCustomerSuccessBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To Onboarding:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Onboarding Team and Sales Team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>THCareBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To Care:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Care Team and Sales Team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>THCSMBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!FormattedBody}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Instruction To Renewals/ Onboarding:-&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Reply-to email will be {!$User.Email}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Disclaimer : This email trail is for internal communication. Renewals/ Onboarding Team and Sales team are not allowed to forward or screenshot email trail for merchant.&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>DealsClubPIC_Recipient</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>FinanceRecipient</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>FinanceUserID</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+    <variables>
+        <name>NotificationSender</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -88,7 +88,7 @@ class SupabaseService:
     def create_organization(self, name: str, salesforce_org_id: str, domain: str = None, is_sandbox: bool = False) -> Dict:
         """Create a new organization."""
         try:
-            result = self.client.table("organizations").insert({
+            result = self.client.table("salesforce_organizations").insert({
                 "name": name,
                 "salesforce_org_id": salesforce_org_id,
                 "domain": domain,
@@ -108,7 +108,7 @@ class SupabaseService:
     def get_organization(self, salesforce_org_id: str) -> Optional[Dict]:
         """Get organization by Salesforce org ID."""
         try:
-            result = self.client.table("organizations").select("*").eq("salesforce_org_id", salesforce_org_id).execute()
+            result = self.client.table("salesforce_organizations").select("*").eq("salesforce_org_id", salesforce_org_id).execute()
             return result.data[0] if result.data else None
         except Exception as e:
             logger.error(f"Error getting organization: {e}")
@@ -245,6 +245,20 @@ class SupabaseService:
             logger.error(f"Error getting field {object_name}.{field_name}: {e}")
             return None
     
+    def get_field_by_id(self, field_id: str) -> Optional[Dict]:
+        """Get a specific field by its UUID."""
+        try:
+            # Use admin client to bypass RLS policies for read operations
+            client = self.admin_client if self.admin_client else self.client
+            
+            result = client.table("salesforce_fields").select("*").eq("id", field_id).execute()
+            
+            return result.data[0] if result.data else None
+            
+        except Exception as e:
+            logger.error(f"Error getting field by ID {field_id}: {e}")
+            return None
+
     def get_fields_by_object(self, org_id: str, object_name: str) -> List[Dict]:
         """Get all fields for a specific object."""
         try:
@@ -315,22 +329,30 @@ class SupabaseService:
             # Process each update individually to avoid null constraint issues
             for update in field_updates:
                 try:
+                    # Handle both old format {'id': '...'} and new format {'field_id': '...', 'data': {...}}
+                    field_id = update.get('field_id') or update.pop('id', None)
+                    update_data_source = update.get('data', update)
+                    
+                    if not field_id:
+                        logger.warning(f"Skipping update, missing field_id in {update}")
+                        continue
+
                     update_data = {
-                        **update['data'],
+                        **update_data_source,
                         'updated_at': datetime.now().isoformat()
                     }
                     
                     # Use UPDATE instead of UPSERT to only modify existing fields
-                    result = client.table('salesforce_fields').update(update_data).eq('id', update['field_id']).execute()
+                    result = client.table('salesforce_fields').update(update_data).eq('id', field_id).execute()
                     
                     if result.data and len(result.data) > 0:
                         updated_count += 1
-                        logger.debug(f"Updated field {update['field_id']}")
+                        logger.debug(f"Updated field {field_id}")
                     else:
-                        logger.warning(f"No field found with ID {update['field_id']}")
+                        logger.warning(f"No field found with ID {field_id}")
                         
                 except Exception as e:
-                    logger.error(f"Error updating field {update['field_id']}: {e}")
+                    logger.error(f"Error updating field {field_id}: {e}")
                     continue
             
             logger.info(f"✅ Batch update completed: {updated_count} fields updated")
@@ -428,19 +450,44 @@ class SupabaseService:
             # Use admin client to bypass RLS policies for read operations
             client = self.admin_client if self.admin_client else self.client
             
-            # Use the view we created
-            result = client.table("field_summary").select("*").eq("organization_id", org_id).execute()
+            # Get objects with fields from the field_summary view
+            field_summary_result = client.table("field_summary").select("*").eq("organization_id", org_id).execute()
             
-            # Transform to match expected format
-            summaries = []
-            for row in result.data or []:
-                summaries.append({
-                    "object_name": row["object_name"],
+            # Get all objects from salesforce_objects table with is_custom field
+            objects_result = client.table("salesforce_objects").select("object_name, is_custom, object_label, created_at").eq("organization_id", org_id).execute()
+            
+            # Create a dictionary to merge data and include is_custom info
+            summaries_dict = {}
+            objects_custom_map = {obj["object_name"]: obj["is_custom"] for obj in objects_result.data or []}
+            
+            # First, add objects with field data
+            for row in field_summary_result.data or []:
+                object_name = row["object_name"]
+                summaries_dict[object_name] = {
+                    "object_name": object_name,
                     "total_fields": row["total_fields"],
                     "custom_fields": row["custom_fields"],
                     "needs_review": row["fields_needing_review"],
-                    "avg_confidence_score": float(row["avg_confidence_score"]) if row["avg_confidence_score"] else None
-                })
+                    "avg_confidence_score": float(row["avg_confidence_score"]) if row["avg_confidence_score"] else None,
+                    "is_custom": objects_custom_map.get(object_name, False)  # Add is_custom field
+                }
+            
+            # Then, add objects without field data
+            for obj in objects_result.data or []:
+                object_name = obj["object_name"]
+                if object_name not in summaries_dict:
+                    summaries_dict[object_name] = {
+                        "object_name": object_name,
+                        "total_fields": 0,
+                        "custom_fields": 0,
+                        "needs_review": 0,
+                        "avg_confidence_score": None,
+                        "is_custom": obj["is_custom"]  # Add is_custom field
+                    }
+            
+            # Convert to list and sort by object name
+            summaries = list(summaries_dict.values())
+            summaries.sort(key=lambda x: x["object_name"])
             
             return summaries
             
@@ -465,6 +512,35 @@ class SupabaseService:
             logger.error(f"Error getting records needing review: {e}")
             return []
     
+    def get_analysis_summary(self, org_id: str) -> Dict:
+        """Get a summary of the analysis status for all fields."""
+        try:
+            client = self.admin_client if self.admin_client else self.client
+            
+            result = client.table("salesforce_fields").select("analysis_status, count=id").eq("organization_id", org_id).execute()
+            
+            summary = {
+                "total_fields": 0,
+                "completed": 0,
+                "pending": 0,
+                "needs_review": 0,
+                "failed": 0
+            }
+
+            if result.data:
+                for row in result.data:
+                    status = row['analysis_status']
+                    count = row['count']
+                    if status in summary:
+                        summary[status] = count
+                    summary['total_fields'] += count
+            
+            return summary
+            
+        except Exception as e:
+            logger.error(f"Error getting analysis summary: {e}")
+            return {}
+
     def get_all_flows(self, org_id: str) -> List[Dict]:
         """Get all flows for a specific organization."""
         try:

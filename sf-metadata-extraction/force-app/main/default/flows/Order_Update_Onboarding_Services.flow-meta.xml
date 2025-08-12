@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_OnbServices_D1S</name>
+        <label>Add OnbServices D1S</label>
+        <locationX>1848</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Day 1 Support</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_ES</name>
+        <label>Add OnbServices ES</label>
+        <locationX>2112</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Extra Store Setup</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_HW</name>
+        <label>Add OnbServices HW</label>
+        <locationX>1584</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Hardware Installation Service</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_MS</name>
+        <label>Add OnbServices MS</label>
+        <locationX>2376</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Main Subscription</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_OFS</name>
+        <label>Add OnbServices OFS</label>
+        <locationX>264</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Onsite Full Service</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_OnlineT</name>
+        <label>Add OnbServices OnlineT</label>
+        <locationX>1056</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Online Training</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_OnsiteT</name>
+        <label>Add OnbServices OnsiteT</label>
+        <locationX>528</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Onsite Training</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_PS</name>
+        <label>Add OnbServices PS</label>
+        <locationX>1320</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Product Setup</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Add_OnbServices_RFS</name>
+        <label>Add OnbServices RFS</label>
+        <locationX>792</locationX>
+        <locationY>876</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>AddItem</operator>
+            <value>
+                <stringValue>Remote Full Service</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Opp_Onb_Service</name>
+        <label>Opp Onb Service</label>
+        <locationX>176</locationX>
+        <locationY>516</locationY>
+        <assignmentItems>
+            <assignToReference>OnboardingServices</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Opportunity.Onboarding_Services_Bought__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Item</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Onboarding_Item</name>
+        <label>Check Onboarding Item</label>
+        <locationX>1452</locationX>
+        <locationY>756</locationY>
+        <defaultConnector>
+            <targetReference>Loop_Item</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Onsite_Full_Service</name>
+            <conditionLogic>(1 OR 2) AND NOT 3</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>ONSITEFULLSERVICE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>ONSITEFULLSERIVICE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Onsite Full Service</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_OFS</targetReference>
+            </connector>
+            <label>Onsite Full Service</label>
+        </rules>
+        <rules>
+            <name>Onsite_Training</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>ONSITETRAINING</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Onsite Training</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_OnsiteT</targetReference>
+            </connector>
+            <label>Onsite Training</label>
+        </rules>
+        <rules>
+            <name>Remote_Full_Training</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>REMOTEFULLSERVICE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Remote Full Service</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_RFS</targetReference>
+            </connector>
+            <label>Remote Full Training</label>
+        </rules>
+        <rules>
+            <name>Online_Training</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>ONLINETRAINING</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Online Training</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_OnlineT</targetReference>
+            </connector>
+            <label>Online Training</label>
+        </rules>
+        <rules>
+            <name>Product_Setup</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>PRODUCTSETUP</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Product Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_PS</targetReference>
+            </connector>
+            <label>Product Setup</label>
+        </rules>
+        <rules>
+            <name>Hardware_Installation_Service</name>
+            <conditionLogic>(1 OR 2) AND NOT 3</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>OB-HARDWARE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>OB-VIP-HARDWARE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Hardware Installation Service</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_HW</targetReference>
+            </connector>
+            <label>Hardware Installation Service</label>
+        </rules>
+        <rules>
+            <name>Day_1_Support</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>DAY1SUPPORT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Day 1 Support</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_D1S</targetReference>
+            </connector>
+            <label>Day 1 Support</label>
+        </rules>
+        <rules>
+            <name>Extra_Store_Setup</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>EXTRASTORE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Extra Store Setup</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_ES</targetReference>
+            </connector>
+            <label>Extra Store Setup</label>
+        </rules>
+        <rules>
+            <name>Main_Subscription</name>
+            <conditionLogic>1 AND NOT 2</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_Item.Product_Code__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>MAINSUBSC</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Opportunity.Onboarding_Services_Bought__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Main Subscription</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_OnbServices_MS</targetReference>
+            </connector>
+            <label>Main Subscription</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Order Update Onboarding Services {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Order Update Onboarding Services</label>
+    <loops>
+        <name>Loop_Item</name>
+        <label>Loop Item</label>
+        <locationX>176</locationX>
+        <locationY>636</locationY>
+        <collectionReference>Get_Order_Item</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Check_Onboarding_Item</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Opportunity</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Opportunity</name>
+        <label>Get Opportunity</label>
+        <locationX>176</locationX>
+        <locationY>396</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Opp_Onb_Service</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Order_Item</name>
+        <label>Get Order Item</label>
+        <locationX>176</locationX>
+        <locationY>276</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Opportunity</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OrderId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OrderItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Onboarding_Trainer</name>
+        <label>Update Onboarding Trainer</label>
+        <locationX>176</locationX>
+        <locationY>1308</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Opportunity_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Onboarding_Services_Bought__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>OnboardingServices</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>FlowBypassDateTime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Onboarding_Services_Bought__c</field>
+            <value>
+                <elementReference>OnboardingServices</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Onboarding_Trainer__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Opportunity</name>
+        <label>Update Opportunity</label>
+        <locationX>176</locationX>
+        <locationY>1188</locationY>
+        <connector>
+            <targetReference>Update_Onboarding_Trainer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Onboarding_Services_Bought__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>OnboardingServices</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>FlowBypassDateTime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Onboarding_Services_Bought__c</field>
+            <value>
+                <elementReference>OnboardingServices</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Order_Item</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <dateTimeValue>2022-08-31T16:00:00.000Z</dateTimeValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Creator_Profile_Name_and_ID__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Sales - Team Lead</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Submit_Approval_to_Finance__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Order</object>
+        <schedule>
+            <frequency>Once</frequency>
+            <startDate>2023-02-08</startDate>
+            <startTime>00:45:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>OnboardingServices</name>
+        <dataType>Multipicklist</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

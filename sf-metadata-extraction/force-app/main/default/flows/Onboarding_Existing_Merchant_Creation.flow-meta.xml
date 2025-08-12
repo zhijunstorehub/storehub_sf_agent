@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Create_Task_for_MSM_to_check_BO_Account</name>
+        <label>Create Task for MSM to check BO Account</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <actionName>NewTask</actionName>
+        <actionType>quickAction</actionType>
+        <connector>
+            <targetReference>Update_Account_Information</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>Subject</name>
+            <value>
+                <stringValue>Potential Incorrect BO Account Name for this record</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>OwnerId</name>
+            <value>
+                <elementReference>$Record.MSM_Name__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>WhatId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ActivityDate</name>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Description</name>
+            <value>
+                <elementReference>PotentialIncorrectBOAccountName</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>NewTask</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Account_Status</name>
+        <label>Account Status</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Update_Account_Information</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Does_Not_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Account_Information</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Task_for_MSM_to_check_BO_Account</targetReference>
+            </connector>
+            <label>Does Not Exist</label>
+        </rules>
+    </decisions>
+    <description>Initially this flow was meant for cater for records that was created from Marketing Campaigns (via Zapier)
+1. Removed the {Opportunity Name} mapping since it conflicts/replaces the Opportunity referencing upon record creation from  closed won path under the Renewals/Expansion opportunity record type.
+2. Amended the starting condition to only run for records that has {Source} filled in.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CleanedBOAccount</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE({!$Record.BO_Account_Name__c}, &quot;.storehubhq.com&quot;, &quot;&quot;),&quot;https://&quot;,&quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>Onboarding Existing Merchant Creation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Onboarding Existing Merchant Creation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Account_Information</name>
+        <label>Get Account Information</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Account_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BO_Account_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CleanedBOAccount</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Account_Information</name>
+        <label>Update Account Information</label>
+        <locationX>182</locationX>
+        <locationY>731</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Account_Name__c</field>
+            <value>
+                <elementReference>Get_Account_Information.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BO_Account_Name__c</field>
+            <value>
+                <elementReference>CleanedBOAccount</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>CleanedBOAccount</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Onboarding_Trainer__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Account_Information</targetReference>
+        </connector>
+        <filterFormula>AND(
+ CONTAINS({!$Record.RecordTypeId},&quot;012A70000004LwH&quot;),
+ NOT(ISBLANK(TEXT({!$Record.Source__c}))),
+OR(
+ ISNEW(),
+ ISCHANGED({!$Record.BO_Account_Name__c})
+ )
+)</filterFormula>
+        <object>Onboarding_Trainer__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <textTemplates>
+        <name>PotentialIncorrectBOAccountName</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>The BO Account Name input by merchant might be incorrect. Please check with merchant on correct BO Account name or please check in Chargebee on the BO Account and revert to your admin for BO Account Name update.</text>
+    </textTemplates>
+</Flow>

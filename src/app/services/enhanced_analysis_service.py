@@ -221,29 +221,38 @@ class EnhancedAnalysisService:
                 
                 # Parse JSON response
                 json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
-                if json_match:
+                if not json_match:
+                    logger.warning(f"No JSON object found in response from {model_name}. Response: {response_text[:200]}...")
+                    continue # Try the next model
+
+                try:
                     result = json.loads(json_match.group())
-                    
-                    # Validate and adjust confidence based on assumptions
-                    assumptions = result.get('assumptions_made', [])
-                    if assumptions and len(assumptions) > 0:
-                        # Lower confidence if assumptions were made
-                        current_confidence = result.get('confidence_score', 5.0)
-                        adjusted_confidence = max(1.0, current_confidence - (len(assumptions) * 0.5))
-                        result['confidence_score'] = adjusted_confidence
-                        result['needs_review'] = adjusted_confidence < 7.0
-                        logger.info(f"Adjusted confidence from {current_confidence} to {adjusted_confidence} due to {len(assumptions)} assumptions")
-                    
-                    return result
-                else:
-                    return {
-                        "description": response_text,
-                        "confidence_score": 6.0,
-                        "assumptions_made": [],
-                        "uncertainty_notes": "Raw response without structured format"
-                    }
+                except json.JSONDecodeError as je:
+                    logger.warning(f"Failed to decode JSON from {model_name}: {je}. Response: {response_text[:200]}...")
+                    continue # Try the next model
+
+                # Validate and adjust confidence based on assumptions
+                assumptions = result.get('assumptions_made', [])
+                if assumptions and len(assumptions) > 0:
+                    # Lower confidence if assumptions were made
+                    current_confidence = result.get('confidence_score', 5.0)
+                    adjusted_confidence = max(1.0, current_confidence - (len(assumptions) * 0.5))
+                    result['confidence_score'] = adjusted_confidence
+                    result['needs_review'] = adjusted_confidence < 7.0
+                    logger.info(f"Adjusted confidence from {current_confidence} to {adjusted_confidence} due to {len(assumptions)} assumptions")
+                
+                return result
             
+            except self.genai.types.generation_types.BlockedPromptException as bpe:
+                logger.warning(f"Prompt blocked for model {model_name}: {bpe}. Trying next model.")
+                continue
+            except self.genai.types.generation_types.StopCandidateException as sce:
+                logger.warning(f"Content generation stopped for model {model_name}: {sce}. Trying next model.")
+                continue
             except Exception as e:
+                if "429" in str(e) and "resource has been exhausted" in str(e).lower():
+                    logger.warning(f"Quota exceeded for model {model_name}: {e}. Trying next model.")
+                    continue
                 logger.error(f"Error with {model_name}: {e}. Trying next model in the list.")
                 continue
         
@@ -543,4 +552,253 @@ Respond in this JSON format:
                     "reasoning": "All models in the priority list failed."
                 } for field in fields
             ]
+        }
+    
+    async def process_natural_language_query(
+        self, 
+        query: str, 
+        metadata_context: Dict, 
+        conversation_history: List = None,
+        session_id: str = None
+    ) -> Dict:
+        """
+        Process natural language queries about metadata with intelligent AI responses.
+        
+        Args:
+            query: The user's natural language question
+            metadata_context: Current metadata context (objects, fields, etc.)
+            conversation_history: Previous conversation messages for context
+            session_id: Session identifier for conversation tracking
+            
+        Returns:
+            Dict containing AI response, suggestions, actions, and confidence
+        """
+        try:
+            if not self.use_real_api:
+                return await self._fallback_query_processing(query, metadata_context)
+            
+            # Build comprehensive prompt for the AI
+            prompt = self._build_metadata_query_prompt(
+                query, 
+                metadata_context, 
+                conversation_history
+            )
+            
+            # Get AI response
+            response = self.client.generate_content(
+                prompt,
+                generation_config={
+                    "temperature": 0.7,
+                    "top_p": 0.9,
+                    "max_output_tokens": 2048,
+                }
+            )
+            
+            # Parse and structure the AI response
+            return self._parse_ai_query_response(response.text, metadata_context)
+            
+        except Exception as e:
+            logger.error(f"Error processing natural language query: {e}")
+            return await self._fallback_query_processing(query, metadata_context)
+    
+    def _build_metadata_query_prompt(
+        self, 
+        query: str, 
+        metadata_context: Dict, 
+        conversation_history: List = None
+    ) -> str:
+        """Build a comprehensive prompt for metadata queries."""
+        
+        # Get context information
+        objects = metadata_context.get("objects", [])
+        current_object = metadata_context.get("current_object_fields", [])
+        current_page = metadata_context.get("current_page", "")
+        
+        # Include conversation context if available
+        context_str = ""
+        if conversation_history:
+            recent_context = conversation_history[-3:]  # Last 3 messages
+            context_str = "\nRECENT CONVERSATION:\n" + "\n".join([
+                f"{'User' if msg.get('type') == 'user' else 'Assistant'}: {msg.get('content', '')[:100]}..."
+                for msg in recent_context
+            ])
+        
+        prompt = f"""You are a Salesforce metadata expert assistant. Help users understand their data structures, relationships, and business processes.
+
+CURRENT CONTEXT:
+- User is on page: {current_page}
+- Available objects: {len(objects)} total
+- Object details: {[f"{obj['object_name']} ({obj['total_fields']} fields)" for obj in objects[:5]]}
+{context_str}
+
+USER QUERY: "{query}"
+
+METADATA AVAILABLE:
+{json.dumps({"objects_summary": objects[:5]}, indent=2)}
+
+CRITICAL OBJECT CLASSIFICATION RULES:
+- Custom objects have "is_custom": true in the metadata
+- Standard objects have "is_custom": false in the metadata  
+- Custom objects typically end with "__c" (like "Onboarding_Trainer__c")
+- Standard objects include: Account, Contact, Lead, Opportunity, Case, Product2, Pricebook2, Quote, Order, etc.
+- When counting custom objects, ONLY count objects where "is_custom": true
+
+INSTRUCTIONS:
+1. Answer the user's question directly and concisely
+2. Use the "is_custom" field to accurately distinguish custom from standard objects
+3. Only include relevant statistics that relate to their specific question
+4. Focus on practical, actionable information
+5. Suggest user-centric follow-up questions (what the USER should ask, not what AI should do)
+6. Provide functional actions that actually help accomplish tasks
+7. Keep responses focused and avoid unnecessary detail dumps
+
+RESPONSE FORMAT (JSON):
+{{
+  "response": "Direct answer to user's question with relevant details only",
+  "suggestions": ["What else would you like to know?", "Try asking about...", "Would you like to see..."],
+  "actions": [
+    {{
+      "label": "Search for fields containing 'searchterm'",
+      "action": "search", 
+      "data": {{"searchTerm": "searchterm", "searchType": "fields"}}
+    }},
+    {{
+      "label": "View ObjectName details",
+      "action": "navigate", 
+      "data": {{"url": "/platform/salesforce/objects/ObjectName"}}
+    }}
+  ],
+  "dataPreview": {{"sample": "data if relevant"}},
+  "confidence": 0.95
+}}
+
+ACTION TYPES:
+- "search": Performs global search with searchTerm and searchType
+- "navigate": Navigates to specific page with URL
+- "copy": Copies text to clipboard
+
+URL RULES:
+- Use ONLY: "/platform/salesforce/objects/ObjectName" 
+- Examples: "/platform/salesforce/objects/Account"
+- For search actions, extract search terms from user query
+
+Focus on being helpful, accurate, and educational. Explain WHY things matter, not just WHAT they are.
+"""
+        
+        return prompt
+    
+    def _parse_ai_query_response(self, ai_text: str, metadata_context: Dict) -> Dict:
+        """Parse and validate AI response into structured format."""
+        try:
+            # Try to extract JSON from the response
+            import re
+            json_match = re.search(r'\{.*\}', ai_text, re.DOTALL)
+            if json_match:
+                response_data = json.loads(json_match.group())
+                
+                # Validate required fields
+                if "response" in response_data:
+                    return {
+                        "response": response_data.get("response", ""),
+                        "suggestions": response_data.get("suggestions", []),
+                        "actions": response_data.get("actions", []),
+                        "dataPreview": response_data.get("dataPreview"),
+                        "confidence": response_data.get("confidence", 0.8)
+                    }
+            
+            # If JSON parsing fails, create structured response from text
+            return {
+                "response": ai_text,
+                "suggestions": [
+                    "Tell me more about object relationships",
+                    "Show me field details for this object", 
+                    "How is this used in business processes?"
+                ],
+                "actions": [],
+                "confidence": 0.7
+            }
+            
+        except Exception as e:
+            logger.error(f"Error parsing AI response: {e}")
+            return {
+                "response": ai_text,
+                "suggestions": [],
+                "actions": [],
+                "confidence": 0.6
+            }
+    
+    async def _fallback_query_processing(self, query: str, metadata_context: Dict) -> Dict:
+        """Enhanced fallback processing when AI is not available."""
+        query_lower = query.lower()
+        objects = metadata_context.get("objects", [])
+        
+        # Enhanced pattern matching with more intelligence
+        if any(word in query_lower for word in ["how many", "count", "total"]) and "object" in query_lower:
+            return {
+                "response": f"You have {len(objects)} objects in your Salesforce org. Here's the breakdown:\n\n" +
+                           "\n".join([f"• {obj['object_name']}: {obj['total_fields']} fields ({obj['custom_fields']} custom)" 
+                                    for obj in objects[:8]]) +
+                           (f"\n... and {len(objects) - 8} more objects" if len(objects) > 8 else ""),
+                "suggestions": [
+                    "Which object has the most fields?",
+                    "Show me only custom objects", 
+                    "What objects are related to each other?"
+                ],
+                "actions": [
+                    {
+                        "label": "View All Objects",
+                        "action": "navigate",
+                        "data": {"url": "/platform/salesforce/objects"}
+                    }
+                ],
+                "confidence": 0.9
+            }
+        
+        # Object-specific queries
+        for obj in objects:
+            obj_name = obj["object_name"].lower()
+            if obj_name in query_lower:
+                return {
+                    "response": f"The {obj['object_name']} object has {obj['total_fields']} fields total, including {obj['custom_fields']} custom fields.\n\n" +
+                               f"Analysis status:\n• Fields analyzed: {obj['total_fields'] - obj.get('needs_review', 0)}\n" +
+                               f"• Average confidence: {obj.get('avg_confidence_score', 0):.1f}/10\n\n" +
+                               f"{obj['object_name']} is a {'custom' if obj['object_name'].endswith('__c') else 'standard'} Salesforce object.",
+                    "suggestions": [
+                        f"Show me all {obj['object_name']} fields",
+                        f"What objects are related to {obj['object_name']}?", 
+                        f"Which {obj['object_name']} fields need review?"
+                    ],
+                    "actions": [
+                        {
+                            "label": f"View {obj['object_name']} Fields",
+                            "action": "navigate",
+                            "data": {"url": f"/platform/salesforce/objects/{obj['object_name']}"}
+                        }
+                    ],
+                    "confidence": 0.85
+                }
+        
+        # Default helpful response
+        return {
+            "response": f"I can help you explore your Salesforce metadata! You have {len(objects)} objects available.\n\n" +
+                       "I can help you:\n" +
+                       "• Find specific fields or objects\n" +
+                       "• Understand field purposes and relationships\n" +
+                       "• Explain business processes and data flows\n" +
+                       "• Navigate to relevant sections\n\n" +
+                       "What would you like to explore?",
+            "suggestions": [
+                "Find fields containing 'email' across all objects",
+                "Show me custom objects",
+                "What does the Account object contain?",
+                "How do Lead and Opportunity relate?"
+            ],
+            "actions": [
+                {
+                    "label": "Browse All Objects",
+                    "action": "navigate",
+                    "data": {"url": "/platform/salesforce/objects"}
+                }
+            ],
+            "confidence": 0.7
         } 

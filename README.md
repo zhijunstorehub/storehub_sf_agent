@@ -62,21 +62,20 @@ sf org display -o sandbox  # Replace 'sandbox' with your org alias
 
 ```bash
 # Test with a few objects first
-cd src/app
-python3 main.py --org sandbox --limit 3
+python3 src/app/main.py --org sandbox --limit 3
 
 # Run full extraction (can take a while for large orgs)
-python3 main.py --org sandbox
+python3 src/app/main.py --org sandbox
 
 # Run specific objects only
-python3 main.py --org sandbox --objects Account Contact Opportunity
+python3 src/app/main.py --org sandbox --objects Account Contact Opportunity
 ```
 
 ### 3. Start the Backend API
 
 ```bash
-# In src/app directory
-python -m uvicorn api.fastapi_server:app --reload --host 0.0.0.0 --port 8000
+# In the project root directory
+python3 server.py
 ```
 
 The API will be available at `http://localhost:8000` with documentation at `http://localhost:8000/docs`.

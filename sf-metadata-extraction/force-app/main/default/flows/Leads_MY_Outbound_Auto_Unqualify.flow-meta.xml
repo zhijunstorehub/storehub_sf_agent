@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Industry cannot be empty since Unqualified Reason is a dependency of it.</description>
+        <name>Check_Industry</name>
+        <label>Check Industry</label>
+        <locationX>182</locationX>
+        <locationY>384</locationY>
+        <defaultConnector>
+            <targetReference>Auto_Unqualify_AC_Leads</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Empty_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Industry_as_Others</targetReference>
+            </connector>
+            <label>Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Industry cannot be empty since Unqualified Reason is a dependency of it.</description>
+        <name>Check_Industry_0</name>
+        <label>Check Industry</label>
+        <locationX>886</locationX>
+        <locationY>384</locationY>
+        <defaultConnector>
+            <targetReference>Auto_Unqualify_WA_Callback_Leads</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Empty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Industry_as_Others_0</targetReference>
+            </connector>
+            <label>Empty</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_WA_Callback_Status</name>
+        <label>Check WA Callback Status</label>
+        <locationX>1040</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Remained_in_WA_Callback_Status</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>WA Callback</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Industry_0</targetReference>
+            </connector>
+            <label>Remain in WA Callback Status</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Confirm_AC_Status</name>
+        <label>Confirm AC Status</label>
+        <locationX>336</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Remain_in_AC_Status</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Attempted Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Industry</targetReference>
+            </connector>
+            <label>Remain in AC Status</label>
+        </rules>
+    </decisions>
+    <description>Changed RecordTypeID to be using EQUAL operator</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>NowTimestamp</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <interviewLabel>Leads (MY Outbound) - Auto Unqualify {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Leads (MY Outbound) - Auto Unqualify</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Auto_Unqualify_AC_Leads</name>
+        <label>Auto Unqualify AC Leads</label>
+        <locationX>182</locationX>
+        <locationY>684</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Leads (Outbound) - Auto Unqualified</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Unqualified</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Unqualified_Reason__c</field>
+            <value>
+                <stringValue>Lead Quality/ Uncontactable since the beginning</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Auto_Unqualify_WA_Callback_Leads</name>
+        <label>Auto Unqualify WA Callback Leads</label>
+        <locationX>886</locationX>
+        <locationY>684</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Leads (Outbound) - Auto Unqualified</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Unqualified</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Unqualified_Reason__c</field>
+            <value>
+                <stringValue>Lead Quality/ Uncontactable since the beginning</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Industry_as_Others</name>
+        <label>Update Industry as Others</label>
+        <locationX>50</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Auto_Unqualify_AC_Leads</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Industry</field>
+            <value>
+                <stringValue>Others</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Industry_as_Others_0</name>
+        <label>Update Industry as Others</label>
+        <locationX>754</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Auto_Unqualify_WA_Callback_Leads</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Industry</field>
+            <value>
+                <stringValue>Others</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>287</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>(1 OR 2) AND 3 AND 4</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Attempted Contact</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WA Callback</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Country</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Malaysia</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0122w000000HuYDAA0</stringValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <name>Run_on_Day_5_in_AC</name>
+            <connector>
+                <targetReference>Confirm_AC_Status</targetReference>
+            </connector>
+            <label>Run on Day 5 in AC</label>
+            <offsetNumber>4</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Status_Attempted_Contact_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Run_on_Day_5_in_WA_Callback</name>
+            <connector>
+                <targetReference>Check_WA_Callback_Status</targetReference>
+            </connector>
+            <label>Run on Day 5 in WA Callback</label>
+            <offsetNumber>4</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Status_WA_Callback_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <triggerOrder>710</triggerOrder>
+</Flow>

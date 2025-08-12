@@ -8,7 +8,7 @@ export type Platform = {
 
 export const platforms: Platform[] = [
   { name: 'Salesforce', href: '/platform/salesforce', logo: '/salesforce-logo.svg' },
-  { name: 'Chargebee', href: '/platform/chargebee', logo: '/chargebee-logo.svg' },
+  { name: 'Chargebee', href: '/platform/chargebee', logo: '/chargebee-logo.png' },
   { name: 'Redshift', href: '/platform/redshift', logo: '/redshift-logo.svg' },
   { name: 'AWS', href: '/platform/aws', logo: '/aws-logo.svg' },
 ]; 

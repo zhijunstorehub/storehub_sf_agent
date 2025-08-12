@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Meeting_Reminder_Email</name>
+        <label>Send Meeting Reminder Email</label>
+        <locationX>1106</locationX>
+        <locationY>600</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>sales@storehub.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>[StoreHub Demo] See you in 1 hour!</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>MeetingReminderEmailTemplate</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Copy_1_of_Assign_1_Day_Meeting_Reminder_Payload</name>
+        <label>Assign 1 Day Meeting Reminder Payload</label>
+        <locationX>842</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>Conversation_Assignment</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Account_ID_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>601117227604</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Contact_Name_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>{!$Record.FirstName} {!$Record.LastName} {!$Record.Phone}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Contact_Phone_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Phone</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Template_Name_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>lead_meetingreminder_day1</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Template_Variables_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Lead_Meeting_Reminder_Day1_FilledVariables</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_1D_Prior_Meeting_Message_to_Sales_Talkhub_Template</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Assign_1_Hour_Meeting_Reminder_Payload</name>
+        <label>Assign 1 Hour Meeting Reminder Payload</label>
+        <locationX>1106</locationX>
+        <locationY>276</locationY>
+        <assignmentItems>
+            <assignToReference>Conversation_Assignment</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Account_ID_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>601117227604</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Contact_Name_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>{!$Record.FirstName} {!$Record.LastName} {!$Record.Phone}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Contact_Phone_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Phone</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Template_Name_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>lead_meetingreminder_1hour_en</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Template_Variables_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>MerchantFullName</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_1H_Prior_Meeting_Message_to_Sales_Talkhub_Template</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Assign_Meeting_Confirmation_Payload</name>
+        <label>Assign Meeting Confirmation Payload</label>
+        <locationX>50</locationX>
+        <locationY>276</locationY>
+        <assignmentItems>
+            <assignToReference>Conversation_Assignment</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Account_ID_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>601117227604</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Contact_Name_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>{!$Record.FirstName} {!$Record.LastName} {!$Record.Phone}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Contact_Phone_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Phone</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Template_Name_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>lead_meetingreminder_en</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Template_Variables_AWS</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Lead_Meeting_Reminder_EN_Filled_Variables</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_MS_Message_to_Sales_Talkhub_HSM_Template</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Meeting_Set_Date</name>
+        <label>Check Meeting Set Date</label>
+        <locationX>710</locationX>
+        <locationY>276</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Assign_1_Day_Meeting_Reminder_Payload</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Meeting_Set_Next_Day_or_Earlier</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Meeting_Set_Under_24Hrs__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Meeting Set Next Day or Earlier</label>
+        </rules>
+    </decisions>
+    <description>Changed all the Text Template that contains the template variables from &quot;View as Rich Text&quot; to &quot;View as Plain Text&quot;</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>BCFullName</name>
+        <dataType>String</dataType>
+        <expression>if({!$Record.BC_Name__r.FirstName}=&quot;&quot;,{!$Record.BC_Name__r.LastName},{!$Record.BC_Name__r.FirstName} +&quot; &quot;+{!$Record.BC_Name__r.LastName})</expression>
+    </formulas>
+    <formulas>
+        <name>MeetingDate</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!$Record.Meeting_Time__c})</expression>
+    </formulas>
+    <formulas>
+        <name>MeetingDateText</name>
+        <dataType>String</dataType>
+        <expression>IF(CASE(MONTH(DATEVALUE($Record.Meeting_Time__c)),
+    1, &quot;January&quot;,
+    2, &quot;February&quot;,
+    3, &quot;March&quot;,
+    4, &quot;April&quot;,
+    5, &quot;May&quot;,
+    6, &quot;June&quot;,
+    7, &quot;July&quot;,
+    8, &quot;August&quot;,
+    9, &quot;September&quot;,
+    10, &quot;October&quot;,
+    11, &quot;November&quot;,
+    12, &quot;December&quot;,
+    &quot;Invalid Month&quot;
+) == &quot;Invalid Month&quot;,
+TEXT({!MeetingDate}),
+TEXT(DAY(DATEVALUE($Record.Meeting_Time__c))) 
++ &quot; &quot; + 
+CASE(MONTH(DATEVALUE($Record.Meeting_Time__c)),
+    1, &quot;January&quot;,
+    2, &quot;February&quot;,
+    3, &quot;March&quot;,
+    4, &quot;April&quot;,
+    5, &quot;May&quot;,
+    6, &quot;June&quot;,
+    7, &quot;July&quot;,
+    8, &quot;August&quot;,
+    9, &quot;September&quot;,
+    10, &quot;October&quot;,
+    11, &quot;November&quot;,
+    12, &quot;December&quot;,
+    &quot;Invalid Month&quot;
+)
++ &quot; &quot; + 
+TEXT(YEAR(DATEVALUE($Record.Meeting_Time__c)))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>MeetingTimeText</name>
+        <dataType>String</dataType>
+        <expression>IF(VALUE(LEFT({!$Record.Meeting_Time_Text__c}, 2)) &lt; 13,
+   TEXT(VALUE(LEFT({!$Record.Meeting_Time_Text__c}, 2))),
+   TEXT(VALUE(LEFT({!$Record.Meeting_Time_Text__c}, 2)) - 12)
+)
+&amp; 
+&quot;:&quot; 
+&amp;
+MID({!$Record.Meeting_Time_Text__c}, 4,2) 
+&amp;
+IF(VALUE(LEFT({!$Record.Meeting_Time_Text__c}, 2)) &lt; 12, &quot; AM&quot;, &quot; PM&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>MerchantFullName</name>
+        <dataType>String</dataType>
+        <expression>if({!$Record.FirstName}=&quot;&quot;,{!$Record.LastName},{!$Record.FirstName}+&quot; &quot;+{!$Record.LastName})</expression>
+    </formulas>
+    <interviewLabel>Lead - Meeting Reminder Talkhub HSM {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Meeting Reminder Talkhub Template HSM</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Send_1D_Prior_Meeting_Message_to_Sales_Talkhub_Template</name>
+        <label>Send 1D Prior Meeting Message to Sales Talkhub Template</label>
+        <locationX>842</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Copy_4_of_Update_IM_Status</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>assign_conversation__c</field>
+            <value>
+                <elementReference>Conversation_Assignment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>domain_name__c</field>
+            <value>
+                <stringValue>storehubconsultants</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>provider_id__c</field>
+            <value>
+                <elementReference>Account_ID_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>recipient_name__c</field>
+            <value>
+                <elementReference>Contact_Name_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>recipient_phone__c</field>
+            <value>
+                <elementReference>Contact_Phone_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>template_variable__c</field>
+            <value>
+                <elementReference>Lead_Meeting_Reminder_Day1_FilledVariables</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>wa_template_name__c</field>
+            <value>
+                <elementReference>Template_Name_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <object>talkhub_send_hsm__e</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Send_1H_Prior_Meeting_Message_to_Sales_Talkhub_Template</name>
+        <label>Send 1H Prior Meeting Message to Sales Talkhub Template</label>
+        <locationX>1106</locationX>
+        <locationY>384</locationY>
+        <connector>
+            <targetReference>Copy_5_of_Update_IM_Status</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>assign_conversation__c</field>
+            <value>
+                <elementReference>Conversation_Assignment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>domain_name__c</field>
+            <value>
+                <stringValue>storehubconsultants</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>provider_id__c</field>
+            <value>
+                <elementReference>Account_ID_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>recipient_name__c</field>
+            <value>
+                <elementReference>Contact_Name_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>recipient_phone__c</field>
+            <value>
+                <elementReference>Contact_Phone_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>template_variable__c</field>
+            <value>
+                <elementReference>Template_Variables_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>wa_template_name__c</field>
+            <value>
+                <elementReference>Template_Name_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <object>talkhub_send_hsm__e</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Send_MS_Message_to_Sales_Talkhub_HSM_Template</name>
+        <label>Send MS Message to Sales Talkhub HSM Template</label>
+        <locationX>50</locationX>
+        <locationY>384</locationY>
+        <connector>
+            <targetReference>Copy_3_of_Update_IM_Status</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>assign_conversation__c</field>
+            <value>
+                <elementReference>Conversation_Assignment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>domain_name__c</field>
+            <value>
+                <stringValue>storehubconsultants</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>provider_id__c</field>
+            <value>
+                <elementReference>Account_ID_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>recipient_name__c</field>
+            <value>
+                <elementReference>Contact_Name_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>recipient_phone__c</field>
+            <value>
+                <elementReference>Contact_Phone_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>template_variable__c</field>
+            <value>
+                <elementReference>Template_Variables_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>wa_template_name__c</field>
+            <value>
+                <elementReference>Template_Name_AWS</elementReference>
+            </value>
+        </inputAssignments>
+        <object>talkhub_send_hsm__e</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>Copy_3_of_Update_IM_Status</name>
+        <label>Update IM Status</label>
+        <locationX>50</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Update_Last_Flow</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>IM_Instant_Messaging_Status__c</field>
+            <value>
+                <stringValue>Sent Meeting Scheduled Message</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_4_of_Update_IM_Status</name>
+        <label>Update IM Status</label>
+        <locationX>842</locationX>
+        <locationY>600</locationY>
+        <inputAssignments>
+            <field>IM_Instant_Messaging_Status__c</field>
+            <value>
+                <stringValue>Sent Meeting Reminder -1 Day Prior</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_5_of_Update_IM_Status</name>
+        <label>Update IM Status</label>
+        <locationX>1106</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Send_Meeting_Reminder_Email</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>IM_Instant_Messaging_Status__c</field>
+            <value>
+                <stringValue>Sent Meeting Reminder -1 Hour Prior</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Last_Flow</name>
+        <label>Update Last Flow</label>
+        <locationX>50</locationX>
+        <locationY>600</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Last_Flow_Datetime__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Lead - Meeting Reminder Talkhub Template HSM</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Assign_Meeting_Confirmation_Payload</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Country</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Malaysia</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Interest__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>POS</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0122w000000HuYCAA0</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Time__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>X1_Day_Prior_to_Meeting_Time</name>
+            <connector>
+                <targetReference>Check_Meeting_Set_Date</targetReference>
+            </connector>
+            <label>1 Day Prior to Meeting Time</label>
+            <offsetNumber>-1</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Meeting_Time__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>X1_Hour_Prior_to_Meeting_Time</name>
+            <connector>
+                <targetReference>Copy_1_of_Assign_1_Hour_Meeting_Reminder_Payload</targetReference>
+            </connector>
+            <label>1 Hour Prior to Meeting Time</label>
+            <offsetNumber>-1</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <recordField>Meeting_Time__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Lead_Meeting_Reminder_Day1_FilledVariables</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!MerchantFullName}, {!BCFullName}, {!MeetingDateText}, {!MeetingTimeText}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Lead_Meeting_Reminder_EN_Filled_Variables</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!MerchantFullName},{!MeetingDateText},{!MeetingTimeText}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>MeetingConfirmationMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!$Record.FirstName} {!$Record.LastName}, thank you for connecting with me to schedule a Demo meeting with our Business Consultant. Really looking forward to meet you on {!MeetingDate}, {!MeetingTimeText} to discuss how we can assist your business. Thank you!</text>
+    </textTemplates>
+    <textTemplates>
+        <name>MeetingReminderEmailTemplate</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!$Record.FirstName} {!$Record.LastName}, 
+
+Today’s the day for your StoreHub Demo, and we’re very excited to see you in 1 hour.
+
+We look forward to speaking to you! 
+
+See you there,
+Storehub Sales</text>
+    </textTemplates>
+    <textTemplates>
+        <name>X1DayMeetingReminderMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!$Record.FirstName} {!$Record.LastName}, our Business Consultant {!$Record.BC_Name__r.FirstName} {!$Record.BC_Name__r.LastName} is looking forward to meet you this {!MeetingDateText}, {!MeetingTimeText} for our StoreHub Demo meeting. Speak soon!</text>
+    </textTemplates>
+    <textTemplates>
+        <name>X1HourMeetingReminderMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!$Record.FirstName} {!$Record.LastName}, here&apos;s a friendly reminder that your demo meeting for StoreHub is an hour from now. We look forward to speaking to you!</text>
+    </textTemplates>
+    <variables>
+        <name>Account_ID_AWS</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Contact_Name_AWS</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Contact_Phone_AWS</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Conversation_Assignment</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NewBody</name>
+        <apexClass>ExternalService__SendSalesTalkhubMessage_SendMessage_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Template_Name_AWS</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Template_Variables_AWS</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>WABody</name>
+        <apexClass>ExternalService__SendWAMessage_SendMessage_IN_body</apexClass>
+        <dataType>Apex</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

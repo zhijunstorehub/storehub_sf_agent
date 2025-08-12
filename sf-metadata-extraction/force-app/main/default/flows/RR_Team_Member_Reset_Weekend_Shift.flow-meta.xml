@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>test ver</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>test</name>
+        <dataType>Number</dataType>
+        <expression>FIND(&quot;,&quot;, &quot;[&apos;Outgoing&apos;,&apos;VOICE_CALL_ANSWERED&apos;,27,70]&quot;)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>RR Team Member Reset Weekend Shift {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RR Team Member Reset Weekend Shift</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <object>Team_Member__c</object>
+        <schedule>
+            <frequency>Weekly</frequency>
+            <startDate>2022-03-13</startDate>
+            <startTime>18:30:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>InvalidDraft</status>
+</Flow>

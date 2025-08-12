@@ -648,7 +648,7 @@ class EnhancedSalesforceClient:
         """Get standard business objects for comprehensive analysis."""
         standard_objects = [
             'Account', 'Lead', 'Opportunity', 'Quote', 'QuoteLineItem', 
-            'Order', 'OrderItem'
+            'Order', 'OrderItem', 'Product2', 'Pricebook2'
         ]
         
         objects_data = []

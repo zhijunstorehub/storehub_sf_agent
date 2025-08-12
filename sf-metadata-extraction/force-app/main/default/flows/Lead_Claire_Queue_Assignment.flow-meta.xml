@@ -1,0 +1,898 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Re-prioritising lead into Claire Queue 0</description>
+        <name>CQ0</name>
+        <label>CQ0</label>
+        <locationX>50</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>ClaireQueueId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>005Q9000004tq6v</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Change_Queue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Re-prioritising lead into Claire Queue 1</description>
+        <name>CQ1</name>
+        <label>CQ1</label>
+        <locationX>314</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>ClaireQueueId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>00GQ9000002ySOT</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Change_Queue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Re-prioritising lead into Claire Queue 2</description>
+        <name>CQ2</name>
+        <label>CQ2</label>
+        <locationX>578</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>ClaireQueueId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>00GQ9000006J95l</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Change_Queue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>CQ3</name>
+        <label>CQ3</label>
+        <locationX>2206</locationX>
+        <locationY>887</locationY>
+        <assignmentItems>
+            <assignToReference>ClaireQueueId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CQ3_Queue_Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Change_Queue</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>CQ4</name>
+        <label>CQ4</label>
+        <locationX>3834</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>ClaireQueueId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CQ4_Queue_Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Change_Queue</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>CQ1_Queue_Id</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>00GQ9000002ySOT</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>CQ2_Queue_Id</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>00GQ9000006J95l</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>CQ3_Queue_Id</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>00GQ9000007Ed5W</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>CQ4_Queue_Id</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>00GQ90000046d62</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>Check_Claire_Queue_Assignment_Criteria</name>
+        <label>Check Claire Queue Assignment Criteria</label>
+        <locationX>446</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Claire_Queue_0</name>
+            <conditionLogic>((1 AND 2) OR (3 AND 4)) AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Meeting Scheduled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Meeting_Scheduled__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Meeting_Scheduled__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SC_name__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>CQ0</targetReference>
+            </connector>
+            <label>Claire Queue 0</label>
+        </rules>
+        <rules>
+            <name>Claire_Queue_1</name>
+            <conditionLogic>1 AND 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_Escalate__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Escalate__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CQ1</targetReference>
+            </connector>
+            <label>Claire Queue 1</label>
+        </rules>
+        <rules>
+            <name>Claire_Queue_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_New_SQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_New_SQL__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CQ2</targetReference>
+            </connector>
+            <label>Claire Queue 2</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CQ2_MQL_Condition_Group</name>
+        <label>Check CQ2 MQL Condition Group</label>
+        <locationX>2030</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CQ2_MQL_Set_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_New_SQL__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Meeting_Scheduled__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Escalate__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CQ2_MQL_Group_1_Time_Range</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>CQ2</targetReference>
+            </connector>
+            <label>CQ2 MQL Set 1</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CQ2_MQL_Condition_Group_0</name>
+        <label>Check CQ2 MQL Condition Group</label>
+        <locationX>2558</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CQ2_MQL_Group_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_New_SQL__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Meeting_Scheduled__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Escalate__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CQ2_MQL_Group_2_Time_Range</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>CQ2</targetReference>
+            </connector>
+            <label>CQ2 MQL Group 2</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CQ2_SQL_Condition_Group</name>
+        <label>Check CQ2 SQL Condition Group</label>
+        <locationX>1370</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CQ2_SQL_Group_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_New_SQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Meeting_Scheduled__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Escalate__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>CQ2</targetReference>
+            </connector>
+            <label>CQ2 SQL Group 1</label>
+        </rules>
+        <rules>
+            <name>CQ2_MQL_Group_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_New_SQL__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Meeting_Scheduled__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>True</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Claire_Escalate__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CQ2_MQL_Group_3_Time_Range</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>CQ2</targetReference>
+            </connector>
+            <label>CQ2 MQL Group 3</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CQ3_Condition_Group</name>
+        <label>Check CQ3 Condition Group</label>
+        <locationX>3042</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CQ3_Group_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_Stage_Timestamp__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CQ3_Group_1_Time_Range</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CQ3</targetReference>
+            </connector>
+            <label>CQ3 Group 1</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CQ3_Condition_Group_0</name>
+        <label>Check CQ3 Condition Group</label>
+        <locationX>3482</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CQ3_Group_2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claire_Stage_Timestamp__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CQ3_Group_2_Time_Range</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CQ3</targetReference>
+            </connector>
+            <label>CQ3 Group 2</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CQ4_Condition_Group</name>
+        <label>Check CQ4 Condition Group</label>
+        <locationX>3966</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CQ4_Group_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CQ4</targetReference>
+            </connector>
+            <label>CQ4 Group 1</label>
+        </rules>
+    </decisions>
+    <description>Changes by ZJ:
+1. Corrected the mapping of ClaireQueueId mapping for Claire Queue 0</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CQ2_MQL_Group_1_Time_Range</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+    OR(
+        /* Non-Thailand Evening Shift Check (UTC+8) */
+        AND(
+            {!$Record.Country} &lt;&gt; &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 17:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &lt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 23:59:59&quot;
+                )
+        ),
+        /* Non-Thailand Morning Shift Check (UTC+8) */
+        AND(
+            {!$Record.Country} &lt;&gt; &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 06:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &lt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 15:00:00&quot;
+                )
+        ),
+        /* Thailand Evening Shift Check (UTC+7) */
+        AND(
+            {!$Record.Country} = &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 17:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &lt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 23:59:59&quot;
+                )
+        ),
+        /* Thailand Morning Shift Check (UTC+7) */
+        AND(
+            {!$Record.Country} = &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 06:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &lt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 15:00:00&quot;
+                )
+        )
+    ),
+    TRUE,
+    FALSE
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Checks for time range between 12am to 6am.</description>
+        <name>CQ2_MQL_Group_2_Time_Range</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+    OR(
+        /* Non-Thailand Late Night/Early Morning Check (UTC+8) - 00:00 to 06:00 */
+        AND(
+            {!$Record.Country} &lt;&gt; &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 00:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &lt; 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 06:00:00&quot;
+                ) 
+        ),
+        /* Thailand Late Night/Early Morning Check (UTC+7) - 00:00 to 06:00 */
+        AND(
+            {!$Record.Country} = &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 00:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &lt; 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 06:00:00&quot;
+                )
+        )
+    ),
+    TRUE,
+    FALSE
+)</expression>
+    </formulas>
+    <formulas>
+        <name>CQ2_MQL_Group_3_Time_Range</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+    OR(
+        /* Non-Thailand Afternoon Check (UTC+8) - 15:00 to 17:00 */
+        AND(
+            {!$Record.Country} &lt;&gt; &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 15:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 8/24 &lt; 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 17:00:00&quot;
+                )
+        ),
+        /* Thailand Afternoon Check (UTC+7) - 15:00 to 17:00 */
+        AND(
+            {!$Record.Country} = &quot;Thailand&quot;,
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 15:00:00&quot;
+                ),
+            {!$Record.Claire_Stage_Timestamp__c} + 7/24 &lt; 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Claire_Stage_Timestamp__c})) + &quot; 17:00:00&quot;
+                )
+        )
+    ),
+    TRUE,
+    FALSE
+)</expression>
+    </formulas>
+    <formulas>
+        <name>CQ3_Group_1_Time_Range</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+    OR(
+        /* Non-Thailand Day/Evening Check (UTC+8) - 09:30 to 18:30:00 */
+        AND(
+            {!$Record.Country} &lt;&gt; &quot;Thailand&quot;,
+            {!$Record.Status_New_Timestamp__c} + 8/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 09:30:00&quot;
+                ),
+            {!$Record.Status_New_Timestamp__c} + 8/24 &lt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 18:30:00&quot;
+                )
+        ),
+        /* Thailand Day/Evening Check (UTC+7) - 09:30 to 18:30:00 */
+        AND(
+            {!$Record.Country} = &quot;Thailand&quot;,
+            {!$Record.Status_New_Timestamp__c} + 7/24 &gt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 09:30:00&quot;
+                ),
+            {!$Record.Status_New_Timestamp__c} + 7/24 &lt;= 
+                DATETIMEVALUE(
+                    TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 18:30:00&quot;
+                )
+        )
+    ),
+    TRUE,
+    FALSE
+)</expression>
+    </formulas>
+    <formulas>
+        <name>CQ3_Group_2_Time_Range</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+    OR(
+        /* Non-Thailand Evening &amp; Early Morning Check (UTC+8) */
+        AND(
+            {!$Record.Country} &lt;&gt; &quot;Thailand&quot;,
+            OR(
+                /* 18:30:01 to 23:59:59 */
+                AND(
+                    {!$Record.Status_New_Timestamp__c} + 8/24 &gt;
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 18:30:00&quot;
+                        ),
+                    {!$Record.Status_New_Timestamp__c} + 8/24 &lt;= 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 23:59:59&quot;
+                        )
+                ),
+                /* 00:00:00 to 09:29:59 */
+                AND(
+                    {!$Record.Status_New_Timestamp__c} + 8/24 &gt;= 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 00:00:00&quot;
+                        ),
+                    {!$Record.Status_New_Timestamp__c} + 8/24 &lt; 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 09:30:00&quot;
+                        )
+                )
+            )
+        ),
+        /* Thailand Evening &amp; Early Morning Check (UTC+7) */
+        AND(
+            {!$Record.Country} = &quot;Thailand&quot;,
+            OR(
+                /* 18:30:01 to 23:59:59 */
+                AND(
+                    {!$Record.Status_New_Timestamp__c} + 7/24 &gt; 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 18:30:00&quot;
+                        ),
+                    {!$Record.Status_New_Timestamp__c} + 7/24 &lt;= 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 23:59:59&quot;
+                        )
+                ),
+                /* 00:00:00 to 09:29:59 */
+                AND(
+                    {!$Record.Status_New_Timestamp__c} + 7/24 &gt;= 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 00:00:00&quot;
+                        ),
+                    {!$Record.Status_New_Timestamp__c} + 7/24 &lt; 
+                        DATETIMEVALUE(
+                            TEXT(DATEVALUE({!$Record.Status_New_Timestamp__c})) + &quot; 09:30:00&quot;
+                        )
+                )
+            )
+        )
+    ),
+    TRUE,
+    FALSE
+)</expression>
+    </formulas>
+    <interviewLabel>Lead - Claire Queue Assignment {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Claire Queue Assignment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Change_Queue</name>
+        <label>Change Queue</label>
+        <locationX>446</locationX>
+        <locationY>576</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>ClaireQueueId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>2080</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Claire_Queue_Assignment_Criteria</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7 AND 8 AND 9</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0122w000000HuYC</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Claire_Shift__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Country</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Thailand</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Country</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Philippines</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>LeadSource</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Testing</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>LeadSource</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Signup</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>LeadSource</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Expansion (Success Team)</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>OwnerId</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>00G</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Converted</stringValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>Run_after_1_hour_from_Claire_Stage_Timestamp</name>
+            <connector>
+                <targetReference>Check_CQ2_SQL_Condition_Group</targetReference>
+            </connector>
+            <label>Run after 1 hour from Claire Stage Timestamp</label>
+            <maxBatchSize>10</maxBatchSize>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <recordField>Claire_Stage_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Run_after_3_hours_from_Claire_Stage_Timestamp</name>
+            <connector>
+                <targetReference>Check_CQ2_MQL_Condition_Group</targetReference>
+            </connector>
+            <label>Run after 3 hours from Claire Stage Timestamp</label>
+            <maxBatchSize>10</maxBatchSize>
+            <offsetNumber>3</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <recordField>Claire_Stage_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Run_after_10_hours_from_Claire_Stage_Timestamp</name>
+            <connector>
+                <targetReference>Check_CQ2_MQL_Condition_Group_0</targetReference>
+            </connector>
+            <label>Run after 10 hours from Claire Stage Timestamp</label>
+            <maxBatchSize>10</maxBatchSize>
+            <offsetNumber>10</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <recordField>Claire_Stage_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Run_after_6_mins_from_Status_New_Timestamp</name>
+            <connector>
+                <targetReference>Check_CQ3_Condition_Group</targetReference>
+            </connector>
+            <label>Run after 6 mins from Status New Timestamp</label>
+            <maxBatchSize>10</maxBatchSize>
+            <offsetNumber>6</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>Status_New_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Run_after_10_mins_from_Status_New_Timestamp</name>
+            <connector>
+                <targetReference>Check_CQ3_Condition_Group_0</targetReference>
+            </connector>
+            <label>Run after 10 mins from Status New Timestamp</label>
+            <maxBatchSize>10</maxBatchSize>
+            <offsetNumber>10</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>Status_New_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Run_after_1_day_from_Status_New_Timestamp</name>
+            <connector>
+                <targetReference>Check_CQ4_Condition_Group</targetReference>
+            </connector>
+            <label>Run after 1 day from Status New Timestamp</label>
+            <maxBatchSize>10</maxBatchSize>
+            <offsetNumber>24</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <recordField>Status_New_Timestamp__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ClaireQueueId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

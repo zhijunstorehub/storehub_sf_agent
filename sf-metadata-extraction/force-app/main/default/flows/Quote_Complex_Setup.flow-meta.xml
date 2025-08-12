@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Complex_Setup_Formula_Outcome</name>
+        <label>Complex Setup Formula Outcome</label>
+        <locationX>182</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>ComplexSetupBoolean</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ComplexSetupDefinition</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Complex_Setup</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Complex_Setup</name>
+        <label>Check Complex Setup</label>
+        <locationX>182</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Not_Complex_Setup</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Criteria_Met</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ComplexSetupDefinition</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Complex_Setup</targetReference>
+            </connector>
+            <label>Criteria Met</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Non_Renewal_Item</name>
+        <label>Check Non-Renewal Item</label>
+        <locationX>336</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Not_Complex_Setup</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Has_Non_Renewal_Item</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Non_Renewal_Item</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_specific_SKU</targetReference>
+            </connector>
+            <label>Has Non-Renewal Item</label>
+        </rules>
+    </decisions>
+    <description>Changes:
+1. Added new Get element to find Non-renewal items.
+2. Added new decision path to skip Complex Setup checks if quote only has &apos;RENEW&apos; SKUs.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ComplexSetupDefinition</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+   {!Check_specific_SKU.Id} &lt;&gt; null,
+   AND(
+      {!$Record.Terminal_Quantity__c} + {!$Record.Printer_Quantity__c} &gt; 4,
+      {!$Record.Network_Switch_Quantity__c} = 0
+   ),
+   AND(
+      {!$Record.Industry__c} = &quot;FnB&quot;,
+      OR(
+         {!$Record.Printer_Quantity__c} &gt; 10,
+         {!$Record.Router_Quantity__c} &gt; 1,
+         {!$Record.Extra_Store_License_Quantity__c}/{!$Record.Main_Plan_Quantity__c} &gt; 1,
+         ISPICKVAL({!$Record.Opportunity.Multi_Storey__c}, &quot;Yes&quot;),
+         AND(
+            {!$Record.Main_Plan_Quantity__c}&gt;=1,
+            ({!$Record.Extra_Register_License_Quantity__c} + {!$Record.Extra_Store_License_Quantity__c})&gt;0,
+            ({!$Record.IMIN_Quantity__c} +{!$Record.SUNMI_Quantity__c}) &lt;= (({!$Record.Extra_Register_License_Quantity__c} + {!$Record.Extra_Store_License_Quantity__c})/{!$Record.Main_Plan_Quantity__c})
+         ),
+         AND(
+            {!$Record.Printer_Quantity__c} &gt; 4,
+            {!$Record.Beep_QR_Product_Quantity__c}&gt;0,
+            OR(
+               ISPICKVAL({!$Record.Opportunity.Sub_Industry__c}, &quot;FnB/Foodcourt&quot;),
+               ISPICKVAL({!$Record.Opportunity.Sub_Industry__c}, &quot;FnB/Kopitiam&quot;)
+            )
+         )
+      )
+   )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ComplexSetupTaskDefinition</name>
+        <dataType>String</dataType>
+        <expression>&quot;Link to Jotform: https://form.jotform.com/230588082411049&quot;+BR()
++BR()
++&quot;Additional Information&quot;+BR()
++&quot;Industry: &quot;+$Record.Industry__c+BR()
++&quot;Printer Quantity: &quot;+TEXT($Record.Printer_Quantity__c)+BR()
++&quot;Extra Register License Quantity: &quot;+TEXT($Record.Extra_Register_License_Quantity__c)+BR()
++&quot;Extra Store License Quantity: &quot;+TEXT($Record.Extra_Store_License_Quantity__c)+BR()
++&quot;Router Quantity: &quot;+TEXT($Record.Router_Quantity__c)+BR()
++&quot;Table QR Sticker Quantity: &quot;+TEXT($Record.Table_QR_Sticker_Quantity__c)+BR()
++&quot;IMIN Quantity: &quot;+TEXT($Record.IMIN_Quantity__c)+BR()
++&quot;SUNMI Quantity: &quot;+TEXT($Record.SUNMI_Quantity__c)+BR()
++&quot;Multi Storey: &quot;+TEXT($Record.Opportunity.Multi_Storey__c)+BR()
++&quot;Onsite Mileage Fee: &quot;+TEXT($Record.Onsite_Mileage_Fees_Product_Quantity__c)+BR()
++&quot;Onsite Overnight Fee: &quot;+TEXT($Record.Onsite_Overnight_Fees_Product_Quantity__c)+BR()</expression>
+    </formulas>
+    <interviewLabel>Quote - Complex Setup {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quote - Complex Setup</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Check for routers that would suggest complex setup when quoted, according to Care T2.</description>
+        <name>Check_specific_SKU</name>
+        <label>Check specific SKU</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Complex_Setup_Formula_Outcome</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3 OR 4 OR 5)</filterLogic>
+        <filters>
+            <field>QuoteId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Product_SKU__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>AP-TL-EAP610</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Product_SKU__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>ROUTER-MIKROTIKLtAPMINILTE</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Product_SKU__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>-KDS-</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Product_SKU__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>-NCS-</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>QuoteLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>This is needed to exclude Quotes that is purely containing &apos;RENEW&apos; SKU to avoid checking for Complex Seutp</description>
+        <name>Get_Non_Renewal_Item</name>
+        <label>Get Non-Renewal Item</label>
+        <locationX>336</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Non_Renewal_Item</targetReference>
+        </connector>
+        <filterLogic>1 AND NOT 2</filterLogic>
+        <filters>
+            <field>QuoteId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Product_SKU__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>RENEW</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>QuoteLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Complex_Setup</name>
+        <label>Complex Setup</label>
+        <locationX>50</locationX>
+        <locationY>863</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Complex_Setup__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Quote</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Not_Complex_Setup</name>
+        <label>Not Complex Setup</label>
+        <locationX>336</locationX>
+        <locationY>1247</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Complex_Setup__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Quote</object>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Non_Renewal_Item</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Owner_Profile_Name_and_ID__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>SC &amp; BC</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Owner_Profile_Name_and_ID__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Renewal</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Owner_Profile_Name_and_ID__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Billing</stringValue>
+            </value>
+        </filters>
+        <object>Quote</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ComplexSetupBoolean</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Router_Collections</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>QuoteLineItem</objectType>
+    </variables>
+</Flow>

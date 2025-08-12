@@ -2,7 +2,9 @@
 
 import "./globals.css";
 import React from 'react';
-import Header from './components/Header'; // Import the new Header component
+import MainLayout from './components/MainLayout';
+import GlobalSearch from './components/GlobalSearch';
+import AIAssistant from './components/AIAssistant';
 
 export default function RootLayout({
   children,
@@ -12,12 +14,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="app-container">
-          <Header />
-          <main className="main-content">
+        <MainLayout>
+          <div className="page-content">
             {children}
-          </main>
-        </div>
+          </div>
+          <AIAssistant />
+        </MainLayout>
       </body>
     </html>
   )

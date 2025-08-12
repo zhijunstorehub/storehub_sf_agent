@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Lead_ID_to_Variable</name>
+        <label>Assign Lead ID to Variable</label>
+        <locationX>534</locationX>
+        <locationY>323</locationY>
+        <assignmentItems>
+            <assignToReference>var_Lead.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Conditions_for_MQL_SQL</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_MQL_False</name>
+        <label>Assign MQL False</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>var_Lead.Last_Flow__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>MQL &amp; SQL Check Flow (Uncheck MQL and/or SQL)</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.MQL_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.MQL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Validate_Uncheck_SQL_Reasons</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_MQL_SQL_True</name>
+        <label>Assign MQL SQL True</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>var_Lead.Last_Flow__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Lead - MQL &amp; SQL Check Flow (MQL SQL True)</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.MQL_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.MQL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.SQL_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.SQL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Commit_Variables_to_Lead_Record</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_MQL_True</name>
+        <label>Assign MQL True</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>var_Lead.Last_Flow__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Lead - MQL &amp; SQL Check Flow (MQL True only)</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.MQL_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.MQL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Commit_Variables_to_Lead_Record</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_SQL_False</name>
+        <label>Assign SQL False</label>
+        <locationX>578</locationX>
+        <locationY>947</locationY>
+        <assignmentItems>
+            <assignToReference>var_Lead.Last_Flow__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>MQL &amp; SQL Check Flow (Uncheck MQL and/or SQL)</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.SQL_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_Lead.SQL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Commit_Variables_to_Lead_Record</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Conditions_for_MQL_SQL</name>
+        <label>Conditions for MQL SQL</label>
+        <locationX>534</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>MQL_SQL_True</name>
+            <conditionLogic>(1 OR 2) AND (3 OR 4) AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Contacted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Meeting Scheduled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_MQL_SQL_True</targetReference>
+            </connector>
+            <label>MQL SQL True</label>
+        </rules>
+        <rules>
+            <name>MQL_True_only</name>
+            <conditionLogic>1 AND (2 OR 3) AND (4 OR 5) AND 6</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Attempted Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>FnB</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Retail</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Business_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Sari-Sari</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_MQL_True</targetReference>
+            </connector>
+            <label>MQL True only</label>
+        </rules>
+        <rules>
+            <name>MQL_SQL_Uncheck</name>
+            <conditionLogic>(1 OR 2) AND 3 AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Industry</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Unqualified</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Validate_Uncheck_MQL_Reasons</targetReference>
+            </connector>
+            <label>MQL SQL Uncheck</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Uncheck_MQL_Reasons</name>
+        <label>Validate Uncheck MQL Reasons</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Validate_Uncheck_SQL_Reasons</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Remain MQL</defaultConnectorLabel>
+        <rules>
+            <name>Uncheck_MQL</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Uncheck_MQL_Reasons</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_MQL_False</targetReference>
+            </connector>
+            <label>Uncheck MQL</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Uncheck_SQL_Reasons</name>
+        <label>Validate Uncheck SQL Reasons</label>
+        <locationX>710</locationX>
+        <locationY>839</locationY>
+        <defaultConnector>
+            <targetReference>Commit_Variables_to_Lead_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Remain SQL</defaultConnectorLabel>
+        <rules>
+            <name>Uncheck_SQL</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Uncheck_SQL_Reasons</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SQL__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_SQL_False</targetReference>
+            </connector>
+            <label>Uncheck SQL</label>
+        </rules>
+    </decisions>
+    <description>Around June 2024, “Lead Quality/ Invalid contact or never sign up” was split to two: “Lead Quality/ Invalid contact”, “Lead Quality/ Never sign up” but it wasn&apos;t updated to this flow before. This update includes the two new reasons to uncheck SQL also.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Uncheck_MQL_Reasons</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+OR(
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Beep Delivery/ Insists that only wants to open after lockdown&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;IB - Business Closed&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Declined / Refused to talk at first try&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Invalid contact or never sign up&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Invalid contact&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Never sign up&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Micro SME / Low transaction / Low order value&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Mistaken us for another industry&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ No business and/or don’t plan to open one&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ No idea who we are&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Spam Leads&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Business is closed&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Can’t pass the gatekeeper&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Don&apos;t want meeting&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Franchise/ Big Chains&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Industry is not the best fit&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Satisfied with business operation/ condition&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Already in inbound/ outbound pipeline&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Internal testing&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Language Barrier&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Not sales lead, Care&apos;s ticket&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Partnership With Malls&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ SH customer or Ex-customer&quot;)
+),
+TRUE,
+FALSE
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Uncheck_SQL_Reasons</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+OR(
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Beep Delivery/ Insists that only wants to open after lockdown&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;IB - Business Closed&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Declined / Refused to talk at first try&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Invalid contact or never sign up&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Invalid contact&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ never sign up&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Micro SME / Low transaction / Low order value&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Mistaken us for another industry&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ No business and/or don’t plan to open one&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ No idea who we are&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Lead Quality/ Spam Leads&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Business is closed&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Can’t pass the gatekeeper&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Don&apos;t want meeting&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Franchise/ Big Chains&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Industry is not the best fit&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;OB - Satisfied with business operation/ condition&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Already in inbound/ outbound pipeline&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Internal testing&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Language Barrier&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Not sales lead, Care&apos;s ticket&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Partnership With Malls&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ SH customer or Ex-customer&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Reseller or researcher or competitor/3rd Party&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Other/ Opening only after 3 months&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Product Fit/ Integration with another system&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Product Fit/ Mall integration / accreditation&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Service/ \&quot;Recurring Payment\&quot; Payment Option&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Service/ Booking &amp; Scheduling&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;FnB/ Wastage Reason Report&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Retail/ Credit Term&quot;),
+ISPICKVAL({!$Record.Unqualified_Reason__c},&quot;Retail/ Product Expiration Date&quot;)
+),
+TRUE,
+FALSE
+)</expression>
+    </formulas>
+    <interviewLabel>Lead - MQL &amp; SQL Check {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - MQL &amp; SQL Check</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Commit_Variables_to_Lead_Record</name>
+        <label>Commit Variables to Lead Record</label>
+        <locationX>534</locationX>
+        <locationY>1223</locationY>
+        <inputReference>var_Lead</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>408</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_Lead_ID_to_Variable</targetReference>
+        </connector>
+        <filterLogic>(1 AND ( ((2 OR 3 OR 14) AND 4 AND (5 OR 6)) OR ((7 OR 8) AND 9) )) OR (10 AND 9 AND (7 OR 8)) OR (9 AND 11 AND 13) OR (9 AND 12 AND 13)</filterLogic>
+        <filters>
+            <field>MQL__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Attempted Contact</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Business_Type__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Sari-Sari</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Industry</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>FnB</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Industry</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Retail</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contacted</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Meeting Scheduled</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Industry</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SQL__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>MQL__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SQL__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Unqualified</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>WA Callback</stringValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1040</triggerOrder>
+    <variables>
+        <name>var_Lead</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Lead</objectType>
+    </variables>
+</Flow>

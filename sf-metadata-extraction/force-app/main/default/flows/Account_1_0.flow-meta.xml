@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Transaction_timestamp_update</name>
+        <label>Transaction timestamp update</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Timestamp_Txn_10__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>update_Records</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Txn_more_than_10_Check_box</name>
+        <label>Txn more than 10 Check box</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>update_Records</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>N/a</defaultConnectorLabel>
+        <rules>
+            <name>Yes_More_than_10</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Transaction_More_Than_10__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Transaction_More_Than_10__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Timestamp_Txn_10__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Transaction_timestamp_update</targetReference>
+            </connector>
+            <label>Yes More than 10</label>
+        </rules>
+    </decisions>
+    <description>Changes by ZJ: 
+1. Added Timestamp Txn &gt; 10 is blank condition before updating More than 10 Transaction timestamp. This is so that it will not override any manual adjustments prior to the daily update.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>PhoneCleaned</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone},&apos;-&apos;,NULL),&apos;_&apos;,NULL),&apos;(&apos;,NULL),&apos;)&apos;,NULL),&apos; &apos;,NULL),&apos;+&apos;,NULL),&apos;/&apos;,NULL),&apos;[&apos;,NULL),&apos;]&apos;,NULL),&apos;&amp;&apos;,NULL),&apos;!&apos;,NULL),&apos;#&apos;,NULL),&apos;^&apos;,NULL),&apos;*&apos;,NULL),&apos;$&apos;,NULL),&apos;%&apos;,NULL),&apos;&lt;&apos;,NULL),&apos;&gt;&apos;,NULL),&apos;|&apos;,NULL),&apos;~&apos;,NULL),&apos;`&apos;,NULL),&apos;&quot;&apos;,NULL),&apos;.&apos;,NULL),&apos;{&apos;,NULL),&apos;}&apos;,NULL),&apos;≠&apos;,NULL),&apos;=&apos;,NULL),&apos;?&apos;,NULL),&apos;@&apos;,NULL),&apos;:&apos;,NULL),&quot;;&quot;,NULL),&quot;&apos;&quot;,NULL),&quot;,&quot;,NULL),&quot;\&quot;&quot;,NULL),&quot;\\&quot;,NULL),&apos;a&apos;,NULL),&apos;b&apos;,NULL),&apos;c&apos;,NULL),&apos;d&apos;,NULL),&apos;e&apos;,NULL),&apos;f&apos;,NULL),&apos;g&apos;,NULL),&apos;h&apos;,NULL),&apos;j&apos;,NULL),&apos;i&apos;,NULL),&apos;k&apos;,NULL),&apos;l&apos;,NULL),&apos;m&apos;,NULL),&apos;n&apos;,NULL),&apos;o&apos;,NULL),&apos;p&apos;,NULL),&apos;q&apos;,NULL),&apos;r&apos;,NULL),&apos;s&apos;,NULL),&apos;t&apos;,NULL),&apos;u&apos;,NULL),&apos;v&apos;,NULL),&apos;w&apos;,NULL),&apos;x&apos;,NULL),&apos;y&apos;,NULL),&apos;z&apos;,NULL),&apos;A&apos;,NULL),&apos;B&apos;,NULL),&apos;C&apos;,NULL),&apos;D&apos;,NULL),&apos;E&apos;,NULL),&apos;F&apos;,NULL),&apos;G&apos;,NULL),&apos;H&apos;,NULL),&apos;J&apos;,NULL),&apos;I&apos;,NULL),&apos;K&apos;,NULL),&apos;L&apos;,NULL),&apos;M&apos;,NULL),&apos;N&apos;,NULL),&apos;O&apos;,NULL),&apos;P&apos;,NULL),&apos;Q&apos;,NULL),&apos;R&apos;,NULL),&apos;S&apos;,NULL),&apos;T&apos;,NULL),&apos;U&apos;,NULL),&apos;V&apos;,NULL),&apos;W&apos;,NULL),&apos;X&apos;,NULL),&apos;Y&apos;,NULL),&apos;Z&apos;,NULL)</expression>
+    </formulas>
+    <formulas>
+        <name>PhoneFormatted</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.ShippingCountry}= &quot;Malaysia&quot; &amp;&amp; BEGINS({!PhoneCleaned}, &quot;0&quot;) = TRUE,
+SUBSTITUTE({!PhoneCleaned},{!PhoneCleaned},&quot;6&quot;+{!PhoneCleaned}),
+IF({!$Record.ShippingCountry} = &quot;Thailand&quot; &amp;&amp; (BEGINS({!PhoneCleaned}, &quot;08&quot;) || BEGINS({!PhoneCleaned}, &quot;09&quot;)) = TRUE,
+SUBSTITUTE({!PhoneCleaned},{!PhoneCleaned},&quot;66&quot;+MID({!PhoneCleaned} ,2,99)),
+IF({!$Record.ShippingCountry} = &quot;Philippines&quot; &amp;&amp; BEGINS({!PhoneCleaned}, &quot;09&quot;) = TRUE,
+SUBSTITUTE({!PhoneCleaned},{!PhoneCleaned},&quot;63&quot;+MID({!PhoneCleaned},2,99)),
+{!PhoneCleaned}
+)
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>PhoneInternationalFormat</name>
+        <dataType>String</dataType>
+        <expression>&quot;+&quot;+{!PhoneFormatted}</expression>
+    </formulas>
+    <interviewLabel>Account 1.0 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account 1.0</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>This step is to standardize all country phone format to international format so that Salesforce can detect duplication of records by EXACT MATCH on phone numbers, and any integrations can read the format better as well</description>
+        <name>Update_Phone_to_International_Format</name>
+        <label>Update Phone to International Format</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Txn_more_than_10_Check_box</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND (3 OR (4 AND 5))</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Phone</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>PhoneInternationalFormat</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Phone</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>0</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Phone</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>+6</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Phone</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record__Prior.Phone</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>PhoneInternationalFormat</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_Records</name>
+        <label>update Records</label>
+        <locationX>182</locationX>
+        <locationY>731</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Phone_to_International_Format</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

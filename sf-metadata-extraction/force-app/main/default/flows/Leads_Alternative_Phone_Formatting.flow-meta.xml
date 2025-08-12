@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Updated to trigger everytime alternative phone number is changed</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AlternativePhoneCleaned</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Alternative_Phone__c},&apos;-&apos;,NULL),&apos;_&apos;,NULL),&apos;(&apos;,NULL),&apos;)&apos;,NULL),&apos; &apos;,NULL),&apos;+&apos;,NULL),&apos;/&apos;,NULL),&apos;[&apos;,NULL),&apos;]&apos;,NULL),&apos;&amp;&apos;,NULL),&apos;!&apos;,NULL),&apos;#&apos;,NULL),&apos;^&apos;,NULL),&apos;*&apos;,NULL),&apos;$&apos;,NULL),&apos;%&apos;,NULL),&apos;&lt;&apos;,NULL),&apos;&gt;&apos;,NULL),&apos;|&apos;,NULL),&apos;~&apos;,NULL),&apos;`&apos;,NULL),&apos;&quot;&apos;,NULL),&apos;.&apos;,NULL),&apos;{&apos;,NULL),&apos;}&apos;,NULL),&apos;≠&apos;,NULL),&apos;=&apos;,NULL),&apos;?&apos;,NULL),&apos;@&apos;,NULL),&apos;:&apos;,NULL),&quot;;&quot;,NULL),&quot;&apos;&quot;,NULL),&quot;,&quot;,NULL),&quot;\&quot;&quot;,NULL),&quot;\\&quot;,NULL),&apos;a&apos;,NULL),&apos;b&apos;,NULL),&apos;c&apos;,NULL),&apos;d&apos;,NULL),&apos;e&apos;,NULL),&apos;f&apos;,NULL),&apos;g&apos;,NULL),&apos;h&apos;,NULL),&apos;j&apos;,NULL),&apos;i&apos;,NULL),&apos;k&apos;,NULL),&apos;l&apos;,NULL),&apos;m&apos;,NULL),&apos;n&apos;,NULL),&apos;o&apos;,NULL),&apos;p&apos;,NULL),&apos;q&apos;,NULL),&apos;r&apos;,NULL),&apos;s&apos;,NULL),&apos;t&apos;,NULL),&apos;u&apos;,NULL),&apos;v&apos;,NULL),&apos;w&apos;,NULL),&apos;x&apos;,NULL),&apos;y&apos;,NULL),&apos;z&apos;,NULL),&apos;A&apos;,NULL),&apos;B&apos;,NULL),&apos;C&apos;,NULL),&apos;D&apos;,NULL),&apos;E&apos;,NULL),&apos;F&apos;,NULL),&apos;G&apos;,NULL),&apos;H&apos;,NULL),&apos;J&apos;,NULL),&apos;I&apos;,NULL),&apos;K&apos;,NULL),&apos;L&apos;,NULL),&apos;M&apos;,NULL),&apos;N&apos;,NULL),&apos;O&apos;,NULL),&apos;P&apos;,NULL),&apos;Q&apos;,NULL),&apos;R&apos;,NULL),&apos;S&apos;,NULL),&apos;T&apos;,NULL),&apos;U&apos;,NULL),&apos;V&apos;,NULL),&apos;W&apos;,NULL),&apos;X&apos;,NULL),&apos;Y&apos;,NULL),&apos;Z&apos;,NULL)</expression>
+    </formulas>
+    <formulas>
+        <name>AlternativePhoneFormatted</name>
+        <dataType>String</dataType>
+        <expression>IF(OR({!$Record.Country} = &quot;Malaysia&quot;,{!$Record.Country_Text__c} = &quot;Malaysia&quot;) &amp;&amp; BEGINS({!AlternativePhoneCleaned}, &quot;0&quot;) = TRUE,
+SUBSTITUTE({!AlternativePhoneCleaned},{!AlternativePhoneCleaned},&quot;6&quot;+{!AlternativePhoneCleaned}),
+IF(
+OR({!$Record.Country} = &quot;Thailand&quot;,{!$Record.Country_Text__c} =  &quot;Thailand&quot;) &amp;&amp; (BEGINS({!AlternativePhoneCleaned}, &quot;08&quot;) || BEGINS({!AlternativePhoneCleaned}, &quot;09&quot;)) = TRUE,
+SUBSTITUTE({!AlternativePhoneCleaned},{!AlternativePhoneCleaned},&quot;66&quot;+MID({!AlternativePhoneCleaned} ,2,99)),
+IF(
+OR({!$Record.Country} = &quot;Philippines&quot;,{!$Record.Country_Text__c} =  &quot;Philippines&quot;) &amp;&amp; BEGINS({!AlternativePhoneCleaned}, &quot;09&quot;) = TRUE,
+SUBSTITUTE({!AlternativePhoneCleaned},{!AlternativePhoneCleaned},&quot;63&quot;+MID({!AlternativePhoneCleaned},2,99)),
+{!AlternativePhoneCleaned}
+)
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>PhoneInternationalFormat</name>
+        <dataType>String</dataType>
+        <expression>&quot;+&quot;+{!AlternativePhoneFormatted}</expression>
+    </formulas>
+    <interviewLabel>Leads - Alternative Phone Formatting {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Leads - Alternative Phone Formatting</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Alternate_Phone_to_International_Format</name>
+        <label>Update Alternate Phone to International Format</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Alternative_Phone__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>PhoneInternationalFormat</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Alternative_Phone__c</field>
+            <value>
+                <elementReference>PhoneInternationalFormat</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Last_Flow__c</field>
+            <value>
+                <stringValue>Leads - Alternative Phone Formatting</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Alternate_Phone_to_International_Format</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Alternative_Phone__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
